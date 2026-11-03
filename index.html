@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="v105">
+<html lang="en" data-build="v106">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -73,6 +73,60 @@ function saveStatusTransition(current, kind, detail){
     current = saveStatusTransition(current, kind, event.detail || {});
     paint();
   }));
+  document.addEventListener("DOMContentLoaded", paint, {once:true});
+})();
+</script>
+<script>
+/* DAY_NUMBER_PURE_START */
+/* Day 1 = 2024-02-02, counted on his date (America/New_York). The fact's home:
+   1-Projects/body/reviews/2026-11-02-day-number-plan.md */
+const DAY_ONE = "2024-02-02";
+const NY_CLOCK = new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", hourCycle:"h23",
+  year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit"});
+function nyParts(date){
+  const parts = {};
+  for (const part of NY_CLOCK.formatToParts(date)) parts[part.type] = part.value;
+  return parts;
+}
+function nyDayKey(date){
+  const p = nyParts(date);
+  return p.year + "-" + p.month + "-" + p.day;
+}
+function dayNumber(dayKey){
+  const utc = key => { const [y, m, d] = key.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+  return Math.round((utc(dayKey) - utc(DAY_ONE)) / 864e5) + 1;
+}
+/* ms until the next midnight ET, capped at an hour: a 23-hour DST day would
+   otherwise leave the label an hour late, and each firing recomputes from the wall clock */
+function msToDayRecheck(date){
+  const p = nyParts(date);
+  const sinceMidnight = (((+p.hour % 24) * 60 + +p.minute) * 60 + +p.second) * 1e3 + date.getMilliseconds();
+  return Math.min(864e5 - sinceMidnight, 36e5);
+}
+/* his pick 11/3: the count is his, so it shows on his own signed-in account
+   only, never another account and never the Jot Doe demo. An opaque Supabase
+   user id, not an address. */
+const DAY_OWNER_ID = "f04a0deb-6167-48d1-a5bf-4866b2f5d5df";
+function dayNumberShown(session, demo){
+  return !demo && !!(session && session.user && session.user.id === DAY_OWNER_ID);
+}
+/* DAY_NUMBER_PURE_END */
+(function(){
+  let timer = 0;
+  function paint(){
+    const now = new Date();
+    const session = typeof auth === "object" ? auth.session : null;
+    const demo = typeof demoActive === "function" && demoActive();
+    const label = dayNumberShown(session, demo) ? "Day " + dayNumber(nyDayKey(now)) : "";
+    document.querySelectorAll("[data-day-number]").forEach(el => {
+      if (el.textContent !== label) el.textContent = label;
+    });
+    clearTimeout(timer);
+    timer = setTimeout(paint, msToDayRecheck(now));
+  }
+  /* sign-in, sign-out and the demo toggle each fire this */
+  document.addEventListener("jot-identity-state", paint);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") paint(); });
   document.addEventListener("DOMContentLoaded", paint, {once:true});
 })();
 </script>
@@ -296,6 +350,7 @@ header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
   border-radius:50%;margin-right:7px;background:currentColor;vertical-align:middle}
 [data-save-status][data-state="synced"],[data-save-status][data-state="saved"]{color:var(--accent)}
 [data-save-status][data-state="error"]{color:var(--ink);font-weight:800}
+.daynum{flex:0 0 auto;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
 .pad-tools{display:flex;justify-content:flex-end;flex:0 0 auto;padding:0 12px;
   border-bottom:1px solid var(--rule)}
 .typing-option{display:inline-flex;align-items:center;gap:8px;min-height:44px;
@@ -1677,7 +1732,7 @@ header,#padtop,#libtop{min-height:58px}
       <svg class="ic theme-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
     </button>
   </header>
-  <div class="save-strip"><span data-save-status role="status" aria-live="polite" aria-atomic="true" title="Status of completed jots">On this device</span></div>
+  <div class="save-strip"><span data-save-status role="status" aria-live="polite" aria-atomic="true" title="Status of completed jots">On this device</span><span class="daynum" data-day-number></span></div>
 
   <main id="home" aria-hidden="false"></main>
 
@@ -1722,7 +1777,7 @@ header,#padtop,#libtop{min-height:58px}
       <svg class="ic theme-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
     </button>
   </div>
-  <div class="save-strip"><span data-save-status role="status" aria-live="polite" aria-atomic="true" title="Status of completed jots">On this device</span></div>
+  <div class="save-strip"><span data-save-status role="status" aria-live="polite" aria-atomic="true" title="Status of completed jots">On this device</span><span class="daynum" data-day-number></span></div>
   <div id="libbody"></div>
 </section>
 
@@ -3436,6 +3491,7 @@ function paintDemoRow(){
      querySelector("span") would grab it instead of the sub-label. */
   row.querySelector(":scope > span").textContent =
     on ? "Return to your local jots" : "Jot Doe, five years";
+  document.dispatchEvent(new Event("jot-identity-state"));
 }
 let drawerOpener = null;
 function openDrawer(){
@@ -4757,6 +4813,7 @@ const auth = {
   set session(v){
     if (v) localStorage.setItem(AUTHKEY, JSON.stringify(v));
     else localStorage.removeItem(AUTHKEY);
+    document.dispatchEvent(new Event("jot-identity-state"));
   },
   get email(){ return auth.session && auth.session.user && auth.session.user.email; },
   get signedIn(){ return !!(auth.session && auth.session.access_token); }
