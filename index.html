@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-build="v106">
+<html lang="en" data-build="v107">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="JOT">
-<meta name="theme-color" content="#FDFBF3"/>
+<meta name="theme-color" content="#141A22"/>
 <!-- ⚠ SAME SHAPE AS THE 8/15 MANIFEST MISS, one layer over: the manifest has
      carried an icon since 8/15, so the INSTALLED app had one and the BROWSER
      TAB did not. An installable PWA with a blank tab is half a feature that
@@ -133,7 +133,9 @@ function dayNumberShown(session, demo){
 <script>
 /* THEME_PURE_START */
 const THEME_KEY = "jot.theme";
-function normalizeTheme(value){ return value === "dark" ? "dark" : "light"; }
+/* dark is the default since 11/12 (his words: "make the midnight default the dark theme");
+   light only when he picked it with the toggle */
+function normalizeTheme(value){ return value === "light" ? "light" : "dark"; }
 function nextTheme(value){ return normalizeTheme(value) === "dark" ? "light" : "dark"; }
 /* THEME_PURE_END */
 (function(){
@@ -142,7 +144,7 @@ function nextTheme(value){ return normalizeTheme(value) === "dark" ? "light" : "
   const colors = { light:"#FDFBF3", dark:"#141A22" };
   const read = () => {
     try { return normalizeTheme(localStorage.getItem(THEME_KEY)); }
-    catch (_) { return "light"; }
+    catch (_) { return "dark"; }
   };
   const sync = theme => {
     document.querySelectorAll("[data-theme-toggle]").forEach(button => {
@@ -1718,6 +1720,22 @@ header,#padtop,#libtop{min-height:58px}
 }
 @media (min-width:760px){
   :root[data-theme="dark"] body{background:color-mix(in srgb,var(--paper) 78%,#070A0E)}
+}
+
+/* LIGHT THEME PLUS TILES (11/12, his note: the plus boxes "look a little odd on
+   the light color"). The 44px hit area was painted card-white behind the 30px
+   bordered tile, so every row showed a white square around a box on the pale
+   page. On light the hit area is now clear and the tile takes a faint accent
+   wash of the page itself, so the plus sits in the paper. Dark is unchanged;
+   the selected tile (.on) keeps its solid accent. */
+:root:not([data-theme="dark"]) .task .box{background:transparent}
+:root:not([data-theme="dark"]) .task:not(.on) .box::before{
+  border-width:1.5px;border-color:color-mix(in srgb,var(--accent) 24%,transparent);
+  background:color-mix(in srgb,var(--accent) 6%,transparent)}
+:root:not([data-theme="dark"]) .task:not(.on) .box .pm{color:color-mix(in srgb,var(--accent) 72%,var(--muted))}
+@media (hover:hover){
+  :root:not([data-theme="dark"]) .task:not(.on):hover .box::before{border-color:var(--accent)}
+  :root:not([data-theme="dark"]) .task:not(.on):hover .box .pm{color:var(--accent)}
 }
 </style>
 </head>
