@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="v107">
+<html lang="en" data-build="v108">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -1737,6 +1737,38 @@ header,#padtop,#libtop{min-height:58px}
   :root:not([data-theme="dark"]) .task:not(.on):hover .box::before{border-color:var(--accent)}
   :root:not([data-theme="dark"]) .task:not(.on):hover .box .pm{color:var(--accent)}
 }
+
+/* KEYBOARD ROOM (12/6). His words: "when I have keyboard I can only see 3 to 4
+   lines of what I've texted ... I want to see more of my text."
+   Measured off his iPhone screenshot: with the keyboard up the page still held
+   the JOT header, the save strip, the full prompt card with its 62px Done, and
+   the Double-space row, leaving about 148pt of paper: 4.6 lines at 32px.
+   1. Phones rule the pad at 26px instead of 32px. The type stays 16px: smaller
+      than 16px and iOS zooms the whole page when the paper is tapped.
+   2. While the keyboard is up (html.kb, set from visualViewport in pad.js) the
+      app is pinned to exactly the visible area and the chrome folds away. The
+      header, save strip and Double-space row hide; the prompt becomes one line
+      beside a smaller Done. Keyboard down, all of it comes back.
+   Last in the sheet on purpose: it has to beat the Atelier #done and the
+   header min-height above. */
+@media (max-width:759px){
+  #pad{--line:26px}
+  html.kb #app{position:fixed;left:0;right:0;top:var(--vvtop,0px);
+    height:var(--vvh,100dvh);padding-top:max(env(safe-area-inset-top),6px);padding-bottom:0}
+  /* ⚠ a drag past the end of the paper must not pan the page under the
+     pinned app (mechanic, 12/6) */
+  html.kb #lines{overscroll-behavior:contain}
+  html.kb header,html.kb #app > .save-strip,html.kb .pad-tools,
+  html.kb #pad .scrollrail{display:none}
+  html.kb #padtop{min-height:0;padding-bottom:6px;gap:10px}
+  html.kb #padq{display:flex;align-items:baseline;gap:8px;min-width:0;
+    white-space:nowrap;overflow:hidden}
+  html.kb .pcat{flex:0 0 auto;margin:0}
+  html.kb .pq{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;
+    font-size:15px;line-height:1.25}
+  html.kb #done{width:44px;min-width:44px;height:44px;border-radius:14px}
+  html.kb #done .ic{width:20px;height:20px}
+}
 </style>
 </head>
 <body>
@@ -3439,6 +3471,71 @@ window.addEventListener("beforeunload", flushDraftFromDom);
 document.addEventListener("visibilitychange", () => { if (document.hidden) flushDraftFromDom(); });
 
 $("#done").addEventListener("click", saveAndHome);
+
+/* ★ KEYBOARD ROOM (12/6, his ask: "when I have keyboard I can only see 3 to 4
+   lines of what I've texted"). iOS never shrinks the layout for the keyboard,
+   so 100dvh kept the header, strip and prompt card on screen and the paper got
+   what was left. visualViewport is the one measure of the area above the
+   keyboard: while it is short and the paper has focus, html.kb pins #app to
+   it (account-data.css, last block) and the chrome folds away.
+   ⚠ Pinch zoom also shrinks visualViewport, so the test multiplies by scale;
+   a zoomed page is never read as a keyboard.
+   ⚠ Only a class and two custom properties change. Nothing here touches the
+   rows, the selection or the draft, so typing and autocorrect see the same
+   DOM they always did. */
+(function keyboardRoom(){
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const root = document.documentElement, pad = $("#pad");
+  const phone = window.matchMedia("(max-width:759px)");
+  /* keep the line he is typing on visible after the paper changes height */
+  function caretIntoView(){
+    const sel = window.getSelection();
+    if (!sel || !sel.rangeCount || !lines.contains(sel.anchorNode)) return;
+    let r = sel.getRangeAt(0).getBoundingClientRect();
+    if (!r || (!r.top && !r.bottom)){
+      const el = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+      r = el && el.getBoundingClientRect();
+    }
+    if (!r) return;
+    const box = lines.getBoundingClientRect();
+    const lh = parseFloat(getComputedStyle(lines).getPropertyValue("--line")) || 26;
+    if (r.bottom > box.bottom - 4) lines.scrollTop += r.bottom - box.bottom + lh;
+    else if (r.top < box.top) lines.scrollTop -= box.top - r.top + 4;
+  }
+  /* ⚠ the layout height is read on focus and on window resize only, never on
+     the viewport events: clientHeight forces a synchronous layout in WebKit,
+     and a forced layout while iOS is substituting a word is a suspect for the
+     lost autocorrections in HANDOFF's bisect, still UNKNOWN (mechanic, 12/6). */
+  let full = root.clientHeight;
+  window.addEventListener("resize", () => { full = root.clientHeight; });
+  function measure(){
+    const open = phone.matches && pad.classList.contains("on") &&
+      document.activeElement === lines && vv.scale < 1.05 &&
+      vv.height * vv.scale < full - 120;
+    if (open){
+      root.style.setProperty("--vvh", vv.height + "px");
+      root.style.setProperty("--vvtop", vv.offsetTop + "px");
+    }
+    if (open === root.classList.contains("kb")) return;
+    root.classList.toggle("kb", open);
+    if (!open){ root.style.removeProperty("--vvh"); root.style.removeProperty("--vvtop"); }
+    setTimeout(caretIntoView, 30);
+  }
+  /* ⚠ measured straight from the event, not through requestAnimationFrame. A
+     pending-frame flag stuck while a page was not painting and every later
+     keyboard event was dropped (seen in the preview pane, 12/6). The work is
+     two reads and at most one class change, so per-event is cheap. */
+  const later = () => setTimeout(() => {
+    if (!root.classList.contains("kb")) full = root.clientHeight;
+    measure();
+  }, 0);
+  vv.addEventListener("resize", measure);
+  vv.addEventListener("scroll", measure);
+  lines.addEventListener("focus", later);
+  lines.addEventListener("blur", later);
+  window.JotKeyboardRoom = { measure };
+})();
 
 /* ★★ BACKSPACE ON AN EMPTY LINE PULLS THE LAST PARAGRAPH BACK UP.
    His ask, 2026-08-14: "when i backspace it should allow me to go back to last
