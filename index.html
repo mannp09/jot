@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="v108">
+<html lang="en" data-build="v109">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -1846,16 +1846,15 @@ header,#padtop,#libtop{min-height:58px}
   <button class="drow" type="button" data-nav="demo" id="dDemo"><b>Demo <span class="dbadge" hidden>Active</span></b><span>Jot Doe, five years</span></button>
   <div class="dfoot">
     <div class="dwho" id="dWho"></div>
-    <!-- ★ the build, DERIVED from the service worker's own cache name rather
-         than typed - a hardcoded version is a second copy that drifts, and the
-         question this answers is "which build is actually serving me". Twice in
-         one day a stale cache sent us chasing a bug that was already fixed. -->
+    <!-- The update line: hidden until a newer version is downloaded and
+         waiting, then "New version · tap to update". 12/6, his ask: "remove
+         v108 details on jot" - the build number no longer shows here. The page
+         still carries it in data-build, which is not shown. -->
     <button class="dbuild" id="dBuild" type="button" hidden></button>
-    <!-- ★ the ONE sanctioned appearance of his name in this app (his ask, 8/20).
-         The publish name-gate excludes exactly the data-about-credit line;
-         keep the whole credit on that single line or the gate breaks.
-         Collapsible (his ask, 8/20): a plain About row, arrow flips. -->
-    <div class="dabout" data-about-credit><button class="dabt" id="dAboutBtn" type="button" aria-expanded="false" aria-controls="dAboutBody">About <span class="darr">&#9662;</span></button><div class="dabody" id="dAboutBody" hidden><b class="dabrand">JOT</b><br>The meaning of life is to give life meaning. Jot to your life's tune. Love and Kindness.<br>Created by <a href="https://mann.rodeo/" target="_blank" rel="noopener">Mann Patel</a> - <a href="https://www.linkedin.com/in/mann09patel/" target="_blank" rel="noopener">LinkedIn</a></div></div>
+    <!-- Collapsible (his ask, 8/20): a plain About row, arrow flips.
+         12/6, his ask: the author credit and both its links are removed, so
+         the app carries no name at all. -->
+    <div class="dabout"><button class="dabt" id="dAboutBtn" type="button" aria-expanded="false" aria-controls="dAboutBody">About <span class="darr">&#9662;</span></button><div class="dabody" id="dAboutBody" hidden><b class="dabrand">JOT</b><br>The meaning of life is to give life meaning. Jot to your life's tune. Love and Kindness.</div></div>
   </div>
 </nav>
 
@@ -5851,6 +5850,7 @@ if ("serviceWorker" in navigator){
       const offer = () => {
         const b = document.getElementById("dBuild");
         if (!b || !reg.waiting) return;
+        b.hidden = false;
         b.classList.add("new");
         b.textContent = "New version · tap to update";
         b.onclick = () => { reg.waiting.postMessage("skip"); location.reload(); };
@@ -5864,20 +5864,8 @@ if ("serviceWorker" in navigator){
   });
 }
 
-/* the build line. read from the live cache name, so it cannot disagree with the
-   app that is actually being served. */
-(async () => {
-  const b = document.getElementById("dBuild");
-  if (!b || !window.caches) return;
-  try {
-    const k = (await caches.keys()).find(n => n.startsWith("jot-shell-"));
-    if (!k) return;
-    b.hidden = false;
-    /* an update offer outranks the build number - both write this one line and
-       the offer is the one that needs acting on. */
-    if (!b.classList.contains("new")) b.textContent = "BUILD " + k.replace("jot-shell-", "");
-  } catch {}
-})();
+/* 12/6, his ask: "remove v108 details on jot". The drawer no longer shows
+   "BUILD vNNN"; the line appears only for the update offer above. */
 
 /* ★★★ ASK THE BROWSER NOT TO EVICT THIS DATA.
    Without durable storage, localStorage is "best effort": a browser under disk
