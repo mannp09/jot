@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="v110">
+<html lang="en" data-build="v111">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -23,6 +23,15 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- v111: the link preview card (Messages, Slack, mail). Absolute URLs, because a preview fetcher reads only this page -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Midnight Jot">
+<meta property="og:description" content="Capture a thought the second it lands. Everything else is derived.">
+<meta property="og:url" content="https://midnightjot.com/">
+<meta property="og:image" content="https://midnightjot.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Midnight Jot</title>
 <script>
 /* IOS_KB_PURE_START */
@@ -1322,7 +1331,7 @@ body::before{
    windows" he reported, and it is a whole class of bug, not one element.
    ★ left:0 + right:0 + max-width + auto margins centres a fixed element,
    which keeps this correct at EVERY width with no media query. */
-.padbar{position:fixed;left:0;right:0;max-width:1400px;margin-inline:auto;  /* ⚠ tracks #app's cap. Left at 780 it would centre against a width the
+.padbar{position:fixed;left:0;right:0;max-width:1400px;margin-inline:auto;  /* ⚠ on desktop v111 lifts this cap (FULL WINDOW block). Left at 780 it would centre against a width the
      sheet no longer has, which is a silent misalignment, not an error. */
   
   bottom:max(env(safe-area-inset-bottom),14px);
@@ -1918,6 +1927,40 @@ header,#libtop{min-height:52px}
 .gchoice b{letter-spacing:.2px;font-weight:600}
 .gchoice.pri{background:var(--press)}
 @media (prefers-reduced-motion:reduce){ .iconbtn,.fab{transition:none} }
+
+/* FULL WINDOW, v111 (12/18). His words: "i want on desktop to have all 3 pages
+   to the edges of the screen like full - right now jot stops in middle". The
+   rounded 1180px sheet is gone on desktop: the app is the window, the way a Mac
+   app is. Side padding keeps content off the bezel, and jot rows keep their
+   100ch cap so a long line still reads. The drawer docks flush to the left edge
+   like a Mac sidebar. Phones never reach this block. */
+@media (min-width:760px){
+  :root{--edge:max(clamp(24px,4.5vw,88px),env(safe-area-inset-left),env(safe-area-inset-right))}
+  body{padding:0;background:var(--tint,var(--paper))}
+  #app,#lib{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;
+    padding-inline:var(--edge)}
+  /* the ruled paper runs to both window edges; the timestamp, red margin and
+     text keep the same spacing as before, measured from the header's edge */
+  #pad{width:calc(100% + var(--edge) + var(--edge))}
+  #padtop{padding-inline:calc(var(--edge) + 6px)}
+  #lines{--paper-margin-x:calc(var(--edge) + 68px)}
+  .row{padding-left:calc(var(--edge) + 76px);padding-right:var(--edge);max-width:calc(100ch + 2 * var(--edge) - 20px)}   /* the 100ch text measure counts padding (border-box), so the new padding is added back */
+  .row::before{left:calc(var(--edge) + 6px)}
+  .pad-tools{padding-inline:calc(var(--edge) + 6px)}
+  #pad .scrollrail{right:calc(var(--edge) + 6px)}
+  #app{height:100dvh}
+  #lib{inset:0;height:100dvh}
+  #drawer{top:0;bottom:0;left:0;border:0;border-right:1px solid var(--hair);border-radius:0}
+  #drawer,#drawer.on{box-shadow:none}
+  /* drawer open: the window splits like a Mac sidebar, a tighter edge beside it */
+  body.dopen #app{margin-left:300px;max-width:none;--edge:40px}
+  body.dopen #lib{left:300px;right:0;--edge:40px}
+  /* the pencil sits on the content's right edge; the pad's save bar centres on the window, or beside the drawer when it is open */
+  .fab{right:var(--edge)}
+  .padbar{max-width:none}
+  .gate{padding-inline:var(--edge)}
+  body.dopen .padbar{left:300px}
+}
 
 /* KEYBOARD ROOM (12/6). His words: "when I have keyboard I can only see 3 to 4
    lines of what I've texted ... I want to see more of my text."
