@@ -12,7 +12,7 @@
 /* ⚠ v2: the manifest was missing from v1's shell list because the manifest
    itself was missing. An installed app that cannot fetch its own manifest
    offline is the same half-feature one layer down. */
-const CACHE = "jot-shell-v109";
+const CACHE = "jot-shell-v110";
 const SHELL = ["./", "./index.html", "./manifest.json",
                "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
@@ -43,7 +43,7 @@ self.addEventListener("fetch", e => {
   if (new URL(r.url).hostname.endsWith(".supabase.co")) return;
 
   e.respondWith(
-    caches.match(r).then(hit => {
+    caches.match(r, { ignoreSearch: r.mode === "navigate" }).then(hit => {   /* v110: ?prompt=body&from=body opens offline too */
       /* ★ serve the cached shell instantly, then refresh it in the background.
          He gets an app that opens with no network and still picks up the next
          build the following time he opens it. */

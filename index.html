@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-build="v109">
+<html lang="en" data-build="v110">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="JOT">
-<meta name="theme-color" content="#141A22"/>
+<meta name="theme-color" content="#000000"/>
 <!-- ⚠ SAME SHAPE AS THE 8/15 MANIFEST MISS, one layer over: the manifest has
      carried an icon since 8/15, so the INSTALLED app had one and the BROWSER
      TAB did not. An installable PWA with a blank tab is half a feature that
@@ -141,7 +141,7 @@ function nextTheme(value){ return normalizeTheme(value) === "dark" ? "light" : "
 (function(){
   const root = document.documentElement;
   const meta = document.querySelector('meta[name="theme-color"]');
-  const colors = { light:"#FDFBF3", dark:"#141A22" };
+  const colors = { light:"#FFFFFF", dark:"#000000" };   /* v110 Apple: white and true black */
   const read = () => {
     try { return normalizeTheme(localStorage.getItem(THEME_KEY)); }
     catch (_) { return "dark"; }
@@ -1738,6 +1738,187 @@ header,#padtop,#libtop{min-height:58px}
   :root:not([data-theme="dark"]) .task:not(.on):hover .box .pm{color:var(--accent)}
 }
 
+/* APPLE LAYER, v110 (12/17). His words: "i want an apple design for midnightjot
+   and body jot ... match it like apple" (his personal site's new design). Apple's
+   design language, the same as that site's v6 and Body v15: the system font,
+   Apple's greys and blues, filled round controls, no heavy borders. Apple's
+   language only, never its logo, photos or font files.
+   Kept on purpose (2026-12-06 overhaul map): the ruled paper, the red margin,
+   the timestamp column, 16px writing type, the day tints (light only), the
+   arrival motion, the manual theme toggle with dark the default (11/12), and
+   JOT in Manrope (his call 8/14: "i like this font tho"). Everything here is
+   presentation; no storage key, record or sync path is touched.
+   One reversible block: delete it and Jot is v109 again (the Body jump, the
+   save guard and the strings are separate). Above the keyboard room on
+   purpose: that block still wins while the keyboard is up (its Done rule
+   names #padtop to match the specificity here). */
+:root{
+  --f-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Icons","Helvetica Neue","Segoe UI",Helvetica,Arial,sans-serif;
+  --ease-apple:cubic-bezier(.28,.11,.32,1);
+  --paper:#FFFFFF; --card:#F5F5F7; --ink:#1D1D1F; --muted:#6E6E73; --rule:#D2D2D7;
+  --margin:#F0B4B0; --accent:#0066CC; --fill:#E8E8ED; --press:#0071E3;
+  --paper-rule:#E3E3E8; --hair:rgb(0 0 0 / .1);
+  --atelier-surface:var(--card); --atelier-edge:var(--hair);
+  --atelier-wash:color-mix(in srgb,var(--accent) 8%,transparent);
+  --atelier-shadow:0 1px 2px rgb(0 0 0 / .05);
+  --atelier-shadow-up:0 10px 30px rgb(0 0 0 / .12);
+  --tr-tight:-.3px; --tr-body:0; --tr-label:.2px; --tr-micro:.3px
+}
+/* the day tints, kept, moved from cream toward white so the page still reads white */
+:root[data-day="0"]{--tint:#FCF8F7} :root[data-day="1"]{--tint:#F7F9FC}
+:root[data-day="2"]{--tint:#F8FBF7} :root[data-day="3"]{--tint:#FCFAF5}
+:root[data-day="4"]{--tint:#F6FAFA} :root[data-day="5"]{--tint:#FAF7FB}
+:root[data-day="6"]{--tint:#FCF9F4}
+:root[data-theme="dark"]{
+  --paper:#000000; --card:#1C1C1E; --ink:#F5F5F7; --muted:#A1A1A6; --rule:#38383A;
+  --margin:#8A3A36; --accent:#2997FF; --fill:#2C2C2E; --press:#0071E3;
+  --paper-rule:#262628; --hair:rgb(255 255 255 / .12);
+  --atelier-surface:var(--card); --atelier-edge:var(--hair);
+  --atelier-wash:color-mix(in srgb,var(--accent) 14%,transparent);
+  --atelier-shadow:0 1px 2px rgb(0 0 0 / .5);
+  --atelier-shadow-up:0 10px 30px rgb(0 0 0 / .6)
+}
+:root[data-theme="dark"][data-day]{--tint:var(--paper)}
+
+/* type: the system font everywhere but the JOT wordmark */
+body{font-family:var(--f-ui);letter-spacing:-.016em;-webkit-font-smoothing:antialiased}
+body :where(*):not(.brand):not(.brand *){font-family:var(--f-ui)}
+/* the paper grain stays a whisper in light and goes in dark (true black) */
+body::before{opacity:.18}
+:root[data-theme="dark"] body::before{opacity:0}
+@media (min-width:760px){ :root[data-theme="dark"] body{background:#000} }
+
+/* the top bar: round filled buttons, a quiet date line */
+.iconbtn{width:40px;height:40px;min-width:40px;border:0;border-radius:50%;
+  background:var(--fill);color:var(--accent);box-shadow:none;transition:transform .2s var(--ease-apple),background-color .2s var(--ease-apple)}
+.iconbtn:active{transform:scale(.92)}
+@media (hover:hover){ .iconbtn:hover,:root[data-theme="dark"] .iconbtn:hover{background:color-mix(in srgb,var(--fill) 80%,var(--ink) 8%)} }
+.brand{text-shadow:none}
+header .when,#libtop .when{font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted)}
+header,#libtop{min-height:52px}
+.save-strip{font-size:13px;font-weight:500;align-items:center;justify-content:flex-start;gap:12px}
+.save-strip .daynum{margin-left:auto;font-weight:600}
+[data-save-status][data-state="error"]{color:#D70015;font-weight:600}
+:root[data-theme="dark"] [data-save-status][data-state="error"]{color:#FF6961}
+
+/* back to Body (v110): Apple's back link, the one way out to the other app */
+.backbody{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;margin:-13px 0 -13px -2px;
+  padding:0 4px;color:var(--accent);font-size:15px;font-weight:500;text-decoration:none;border-radius:8px}
+.backbody:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.backbody[hidden]{display:none}
+.save-strip{flex-wrap:wrap}
+.fromnote{flex:1 0 100%;margin-top:-6px;font-size:13px;font-weight:400;color:var(--muted)}
+
+/* the questions: one grouped list on a rounded tile, hairlines between rows */
+#deck{background:var(--card);border-radius:18px;padding:2px 0}
+/* light: white rows on the tinted page, the way iPhone Settings does (head-of-creativity: #F5F5F7 on a tint was 1.02:1, no edge) */
+:root:not([data-theme="dark"]) :is(#deck,.promptform){background:#FFFFFF;box-shadow:0 0 0 1px rgb(0 0 0 / .05),0 1px 3px rgb(0 0 0 / .05)}
+.task,#deck .task{margin:0;padding:4px 12px 4px 8px;border:0;border-radius:0;
+  border-bottom:1px solid var(--hair);background:none}
+.task.has{background:none}
+#deck .task:not(.manage-task):focus-within{background:var(--atelier-wash);box-shadow:none}
+@media (hover:hover) and (pointer:fine){
+  #deck .task:not(.manage-task):hover{background:var(--atelier-wash);box-shadow:none}
+}
+.box,.task .box,:root:not([data-theme="dark"]) .task .box{width:44px;height:44px;border:0;background:transparent;box-shadow:none}
+.box::before,:root:not([data-theme="dark"]) .task:not(.on) .box::before{width:30px;height:30px;border:0;border-radius:50%;
+  background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.box .pm,:root:not([data-theme="dark"]) .task:not(.on) .box .pm{color:var(--accent)}
+.task.on .box::before{background:var(--press)}
+.task.on .box{box-shadow:none}
+.seed{font-size:17px;font-weight:400;letter-spacing:-.022em}
+@media (max-width:400px){ .seed{font-size:16px} }
+.cnt{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;background:var(--atelier-wash)}
+.tally{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);padding:6px 4px;line-height:1.4}
+
+/* buttons: Apple pills, sentence case */
+.deckbtn,.qctl button,.promptform button,.hiddenrow button{min-height:36px;padding:0 16px;border:0;border-radius:980px;
+  background:var(--fill);color:var(--accent);font-size:15px;font-weight:500;letter-spacing:-.01em;text-transform:none;white-space:nowrap}
+.deckbtn.pri{background:var(--press);color:#fff}
+.qctl button{width:36px;padding:0}
+.qctl .hideq{width:auto;padding-inline:12px}
+.promptform{border:0;background:var(--card);border-radius:18px}
+.promptform input,:root[data-theme="dark"] .promptform input{border:0;border-radius:10px;background:var(--paper);color:var(--ink)}
+
+/* the pencil: Apple's filled round button */
+.fab{width:56px;height:56px;border:0;border-radius:50%;background:var(--press);color:#fff;
+  box-shadow:0 8px 24px rgb(0 113 227 / .32)}
+.fab:active{transform:scale(.92);box-shadow:0 4px 12px rgb(0 113 227 / .28)}
+
+/* the pad: the paper stays, quieter; Done is the one filled control */
+#pad.on{box-shadow:none}
+#padtop{border-bottom:1px solid var(--hair)}
+#padtop #done{width:44px;min-width:44px;height:44px;border:0;border-radius:50%;background:var(--press);color:#fff;
+  box-shadow:0 6px 18px rgb(0 113 227 / .3)}
+#padtop #done .ic{width:20px;height:20px}
+.pcat{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--accent)}
+.pq{font-size:20px;font-weight:600;letter-spacing:-.02em}
+#lines{--rule:var(--paper-rule)}
+.pad-tools{border-bottom:1px solid var(--hair)}
+.typing-option{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none}
+.row::before{font-weight:600;letter-spacing:0}
+.padbar button{min-height:40px;padding:0 18px;border:0;border-radius:980px;background:var(--fill);color:var(--accent);
+  font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;box-shadow:0 4px 14px rgb(0 0 0 / .12)}
+.padbar button.pri{background:var(--press);color:#fff}
+.scrollrail.ready{opacity:.8}
+.scrollrail{border:0;background:color-mix(in srgb,var(--card) 88%,transparent);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+
+/* the drawer: a frosted sheet, rows as an Apple list */
+#drawer{background:color-mix(in srgb,var(--tint,var(--paper)) 86%,transparent);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  border-right:1px solid var(--hair)}
+@media (min-width:760px){ #drawer{border:1px solid var(--hair)} }
+.drow{border:0;border-radius:12px;min-height:50px;padding:9px 12px}
+.drow b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.drow span{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none}
+.drow.here{background:var(--card)}
+@media (hover:hover){ .drow:hover{background:var(--atelier-wash)} }
+.dbuild{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none}
+
+/* the library: filled fields, tiles without borders, quiet labels */
+.libpagetitle{font-size:13px;font-weight:600;letter-spacing:.2px}
+.srch{border:0;border-radius:10px;background:var(--fill);font-size:17px;padding:10px 14px}
+.srch::placeholder{text-transform:none;letter-spacing:0;font-size:17px}
+.cog,.fsum{border:0;border-radius:12px;background:var(--card);box-shadow:none}
+.libsection{border:0;border-radius:18px;background:var(--card)}
+.libsection .section-sub{font-weight:500}
+.fsl,.fsv{letter-spacing:.2px}
+.statrow{border:0;border-radius:18px;background:var(--card)}
+.statrow .sk{font-weight:600;letter-spacing:.2px}
+.statrow .sv{font-weight:600;letter-spacing:-.02em}
+.seg{border:0;border-radius:9px;background:var(--fill);padding:2px}
+.segbtn{border-radius:7px;font-weight:500;letter-spacing:0;text-transform:none}
+.segbtn.on{background:var(--paper);color:var(--ink);box-shadow:0 3px 8px rgb(0 0 0 / .12),0 3px 1px rgb(0 0 0 / .04)}
+:root[data-theme="dark"] .segbtn.on{background:#636366;color:var(--ink)}
+.vchip{border:0;background:var(--fill);color:var(--ink);font-weight:500;letter-spacing:0;border-radius:980px}
+.vchip.on{background:var(--press);color:#fff}
+.gall{border:0;border-radius:50%;background:var(--fill);color:var(--accent)}
+.gall.on{background:var(--press);color:#fff}
+.gmain .gk{font-weight:600;letter-spacing:.2px}
+.gmain .gn{font-weight:500;letter-spacing:0}
+.gmain .bar{background:var(--fill)}
+.pattern-period button{border:0;background:var(--fill);color:var(--ink);font-weight:600;letter-spacing:0}
+.pattern-period button.on{background:var(--press);color:#fff}
+.pattern-context{font-weight:600;letter-spacing:0}
+.mrow{border:0}
+.jrow{border-color:var(--hair)}
+.jrow .cat{font-weight:600}
+.jrow .t{font-weight:500}
+
+/* account, data and the first page: filled fields, pill buttons */
+.ain,:root[data-theme="dark"] .afield input,:root[data-theme="dark"] .afield select{border:0;border-radius:12px;background:var(--fill);color:var(--ink);font-size:17px}
+.ain:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:0}
+.acct label{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none}
+.abtn{border:0;border-radius:980px;background:var(--fill);color:var(--accent);font-size:17px;font-weight:500}
+.abtn.pri{background:var(--press);color:#fff}
+.abtn.quiet{background:transparent;color:var(--accent)}
+.gcard{border:0;border-radius:18px}
+.gchoice{border:0;border-radius:18px;background:var(--card)}
+.gchoice b{letter-spacing:.2px;font-weight:600}
+.gchoice.pri{background:var(--press)}
+@media (prefers-reduced-motion:reduce){ .iconbtn,.fab{transition:none} }
+
 /* KEYBOARD ROOM (12/6). His words: "when I have keyboard I can only see 3 to 4
    lines of what I've texted ... I want to see more of my text."
    Measured off his iPhone screenshot: with the keyboard up the page still held
@@ -1766,7 +1947,7 @@ header,#padtop,#libtop{min-height:58px}
   html.kb .pcat{flex:0 0 auto;margin:0}
   html.kb .pq{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;
     font-size:15px;line-height:1.25}
-  html.kb #done{width:44px;min-width:44px;height:44px;border-radius:14px}
+  html.kb #done,html.kb #padtop #done{width:44px;min-width:44px;height:44px;border-radius:14px}
   html.kb #done .ic{width:20px;height:20px}
 }
 </style>
@@ -1782,7 +1963,7 @@ header,#padtop,#libtop{min-height:58px}
       <svg class="ic theme-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
     </button>
   </header>
-  <div class="save-strip"><span data-save-status role="status" aria-live="polite" aria-atomic="true" title="Status of completed jots">On this device</span><span class="daynum" data-day-number></span></div>
+  <div class="save-strip"><a class="backbody" data-back-body href="https://body.midnightjot.com/" hidden>&#8249; Body</a><span data-save-status role="status" aria-live="polite" aria-atomic="true" title="Status of completed jots">On this device</span><span class="daynum" data-day-number></span><span class="fromnote" data-from-note hidden>Not signed in here, so a jot written now stays in this browser.</span></div>
 
   <main id="home" aria-hidden="false"></main>
 
@@ -1827,7 +2008,7 @@ header,#padtop,#libtop{min-height:58px}
       <svg class="ic theme-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
     </button>
   </div>
-  <div class="save-strip"><span data-save-status role="status" aria-live="polite" aria-atomic="true" title="Status of completed jots">On this device</span><span class="daynum" data-day-number></span></div>
+  <div class="save-strip"><a class="backbody" data-back-body href="https://body.midnightjot.com/" hidden>&#8249; Body</a><span data-save-status role="status" aria-live="polite" aria-atomic="true" title="Status of completed jots">On this device</span><span class="daynum" data-day-number></span><span class="fromnote" data-from-note hidden>Not signed in here, so a jot written now stays in this browser.</span></div>
   <div id="libbody"></div>
 </section>
 
@@ -1841,7 +2022,7 @@ header,#padtop,#libtop{min-height:58px}
   <button class="drow" type="button" data-nav="write"><b>Jot</b><span>The questions</span></button>
   <button class="drow" type="button" data-nav="library"><b>Library</b><span>Every jot, searchable</span></button>
   <button class="drow" type="button" data-nav="patterns"><b>Patterns</b><span>When and what</span></button>
-  <button class="drow" type="button" data-nav="account"><b>Account</b><span id="dAcctSub">Sign in · sync</span></button>
+  <button class="drow" type="button" data-nav="account"><b>Account</b><span id="dAcctSub">Sign in and sync</span></button>
   <button class="drow" type="button" data-nav="data"><b>Data</b><span>Import and export</span></button>
   <button class="drow" type="button" data-nav="demo" id="dDemo"><b>Demo <span class="dbadge" hidden>Active</span></b><span>Jot Doe, five years</span></button>
   <div class="dfoot">
@@ -2029,6 +2210,13 @@ let STORE_LOCKED = null;      /* non-null = a reason writes are refused */
    this file. If another writer is ever added it MUST bump STORE_GEN or the
    app will read stale data - which is a correctness bug, not a speed one. */
 let _storeCache = null, STORE_GEN = 0;
+/* v110 (12/18): ANOTHER TAB IS ANOTHER WRITER. Body opens Jot in a new tab on
+   every tap, so two Jot tabs at once became routine; each kept its own cached
+   store, and Done in an older tab wrote that stale copy back over jots saved
+   in the newer one. A write in any other tab fires "storage" here: drop the
+   cache so the next read comes from disk. (Done also re-reads, in pad.js,
+   because a phone may resume a tab before the event lands.) */
+window.addEventListener("storage", e => { if (e.key === KEY || e.key === null) STORE_GEN++; });
 let DEMO_STORE = null;
 const demoActive = () => !!DEMO_STORE;
 
@@ -2122,7 +2310,7 @@ function bannerUp(){
     document.body.appendChild(b);
     b.addEventListener("click", () => doExport());
   }
-  b.textContent = "⚠ " + STORE_LOCKED + "  ·  TAP TO EXPORT";
+  b.textContent = "⚠ " + String(STORE_LOCKED).replace(/\.$/, "") + ". TAP TO EXPORT";
 }
 const p2 = n => String(n).padStart(2,"0");
 const iso = d => {
@@ -2166,9 +2354,9 @@ const $ = s => document.querySelector(s);
 if (IOS_KB_FLAGS.size){
   const badge = $("#ioskbBadge");
   badge.hidden = false;
-  badge.textContent = "IOS KEYBOARD TEST · "
+  badge.textContent = "IOS KEYBOARD TEST: "
     + [...IOS_KB_FLAGS].join(" + ").toUpperCase()
-    + " · BUILD " + document.documentElement.dataset.build;
+    + ", BUILD " + document.documentElement.dataset.build;
 }
 $("#done").innerHTML = I.check;
 $("#jumpFirst").innerHTML = I["chevron-down"];
@@ -2770,11 +2958,11 @@ function renderHome(){
     const hidden = allPromptItems().filter(item => !item.active);
     if (hidden.length){
       const section = document.createElement("div"); section.className = "hiddenprompts";
-      const heading = document.createElement("b"); heading.textContent = "Hidden questions · categories and history kept";
+      const heading = document.createElement("b"); heading.textContent = "Hidden questions: categories and history kept";
       section.appendChild(heading);
       for (const item of hidden){
         const row = document.createElement("div"); row.className = "hiddenrow";
-        const text = document.createElement("span"); text.textContent = item.label + " · " + item.prompt;
+        const text = document.createElement("span"); text.textContent = item.label + ": " + item.prompt;
         const restore = smallDeckButton("Restore");
         restore.addEventListener("click", () => persistPromptDeck(setPromptActive(load().prompt_deck, item.id, true)));
         row.append(text, restore); section.appendChild(row);
@@ -2814,7 +3002,7 @@ function renderHome(){
      149 words only." The X-of-7 framing scored him against the deck; the
      jots-and-words framing just counts what he wrote. Count over quota. */
   tot.textContent = today.length
-    ? today.length + (today.length === 1 ? " jot" : " jots") + " \u00b7 " +
+    ? today.length + (today.length === 1 ? " jot" : " jots") + ", " +
       today.reduce((a,j) => a + words(j), 0) + " words"
     : "Nothing yet today. Tap a box, or just start typing.";
   const foot = document.createElement("div");
@@ -3219,6 +3407,14 @@ function openPad(cat, cardEl, immediate){
     live.paragraphs = d.paragraphs;
     drawLines();
   }
+  /* v110 (mechanic HIGH, 12/18). Done may remove only rows this pad SHOWED.
+     Body opens Jot in a new tab on every tap, so an old tab left on the pad
+     could otherwise delete a jot saved from a newer tab the same day.
+     _asStored is today's rows exactly as stored: if Done finds the pad
+     unchanged, nothing is written. Both live in memory only; the draft keeps
+     paragraphs alone, so no stored shape changes. */
+  live._shown = new Set(prior.map(j => j.jot_id).concat(live.paragraphs.map(p => p.jid)).filter(Boolean));
+  live._asStored = JSON.stringify(prior.map(j => [j.jot_id, Math.floor(Date.parse(j.opened_at) / 1000), (j.paragraphs[0] || {}).text || ""]));   /* the second, not the string: an imported UTC stamp with milliseconds comes back from the pad in local form, whole seconds */
 
   /* ★★★ COMPOSE AT THE TOP, HISTORY ABOVE. His spec 2026-08-15:
      "when i click on a jot - i need it to be timestamp and starting to jot
@@ -3345,12 +3541,19 @@ function composeToTop(){
    the day would silently double. Upsert by jot_id, not append. */
 function saveAndHome(){
   syncFromDom();
+  if (live && live._asStored !== undefined &&
+      JSON.stringify(live.paragraphs.map(p => [p.jid || null, Math.floor(Date.parse(p.ts) / 1000), p.text])) === live._asStored){
+    clearDraft();
+    renderHome();
+    return true;
+  }
   if (live && live.paragraphs.length){
     /* Flush the recoverable draft before the durable write attempt, then edit
        a detached copy. load() returns a cached object; mutating it before a
        failed save would make memory claim rows were committed when disk had
        refused them. */
     const draftSaved = saveDraft(true);
+    if (typeof STORE_GEN === "number") STORE_GEN++;   /* v110: read the store from disk, never a copy cached before another tab saved (store.js) */
     const st = JSON.parse(JSON.stringify(load()));
     /* ★★ ONE ROW, ONE JOT. Each line is upserted as its own record: a row that
        already carries a jid updates in place, a new row becomes a new jot.
@@ -3363,7 +3566,7 @@ function saveAndHome(){
     for (let i = st.jots.length - 1; i >= 0; i--){
       const j = st.jots[i];
       if (j.category === live.category && vector(j).date === key
-          && !keptIds.has(j.jot_id)) st.jots.splice(i, 1);
+          && !keptIds.has(j.jot_id) && (!live._shown || live._shown.has(j.jot_id))) st.jots.splice(i, 1);
     }
     for (const p of live.paragraphs){
       const rec = {
@@ -3612,7 +3815,7 @@ function openDrawer(){
   drawerOpener = document.activeElement;
   const who = $("#dWho"), acct = $("#dAcctSub");
   who.textContent = auth.signedIn ? (auth.email || "Signed in") : "Not signed in";
-  acct.textContent = auth.signedIn ? "Email and sync" : "Sign in · sync";
+  acct.textContent = auth.signedIn ? "Email and sync" : "Sign in and sync";
   paintDemoRow(); paintNav();
   scrim.hidden = false; drawer.hidden = false; drawer.inert = false;
   /* ⚠ synchronous, with a forced reflow for the transition - the old
@@ -3763,7 +3966,7 @@ const lvlLabel = {
     const b = mon.getMonth() === sun.getMonth()
             ? String(sun.getDate())
             : `${MONNAME[sun.getMonth()]} ${sun.getDate()}`;
-    return `${v.week.slice(5).replace("W","WEEK ")} \u00b7 ${a} to ${b}`;
+    return `${v.week.slice(5).replace("W","WEEK ")}: ${a} to ${b}`;
   },
   day:   v => dayLabel(v),
 };
@@ -3942,7 +4145,7 @@ function renderLib(){
   const all = viewJots(s.jots).slice().sort((a,b) => newestTs(b).localeCompare(newestTs(a)));
   const w = all.reduce((a,j) => a + words(j), 0);
   libBody.innerHTML = "";
-  libHeading(demoActive() ? "JOT DOE · DEMO" : "LIBRARY");
+  libHeading(demoActive() ? "JOT DOE, DEMO" : "LIBRARY");
 
   /* LIBRARY_ACCORDION_START
      ★ Slimmed in the 8/20 redesign: the library is for READING. Account,
@@ -3952,7 +4155,7 @@ function renderLib(){
   const searchWrap = document.createElement("div"); searchWrap.className = "library-search";
   const sb = document.createElement("input");
   sb.className = "srch"; sb.type = "search"; sb.value = libView.q;
-  sb.placeholder = "search every jot"; sb.setAttribute("aria-label", "Search every jot");
+  sb.placeholder = "Search every jot";   /* v110: sentence case, Apple; was lower case shown in capitals */ sb.setAttribute("aria-label", "Search every jot");
   sb.oninput = () => {
     clearTimeout(sb._t);
     sb._t = setTimeout(() => {
@@ -3973,10 +4176,10 @@ function renderLib(){
   const stack = document.createElement("div"); stack.className = "libstack";
 
   if (demoActive()){
-    const profile = createLibrarySection("Profile", "FICTIONAL · READ ONLY", "profile");
+    const profile = createLibrarySection("Profile", "FICTIONAL, READ ONLY", "profile");
     profile.details.classList.add("profile-row");
     const card = document.createElement("div"); card.className = "demo-profile";
-    card.innerHTML = '<b>Jot Doe</b><span>Born Jan 1, 2001 · Grew up in New Jersey</span><span>5 years · Aug 5, 2021 to Aug 4, 2026</span>';
+    card.innerHTML = '<b>Jot Doe</b><span>Born Jan 1, 2001. Grew up in New Jersey</span><span>5 years: Aug 5, 2021 to Aug 4, 2026</span>';
     const note = document.createElement("div"); note.className = "demo-note";
     note.textContent = "Fictional demo. Search, filters, reading, and Patterns work; writing and data changes are off.";
     profile.panel.append(card, note, mkExitDemoRow());
@@ -4096,7 +4299,7 @@ function renderLib(){
                    libView.part === "all" ? "ALL" : libView.part.toUpperCase()];
   sum.innerHTML = '<span class="fsl">FILTERS</span><span class="fsv"></span>' +
                   '<span class="fsc">' + I["chevron-down"] + '</span>';
-  sum.querySelector(".fsv").textContent = applied.join("  ·  ");
+  sum.querySelector(".fsv").textContent = applied.join(", ");
   sum.onclick = () => { libView.fopen = !libView.fopen; renderLib(); };
   libBody.appendChild(sum);
 
@@ -4158,8 +4361,8 @@ function renderLib(){
   if (libView.part !== "all") on.push(libView.part.toUpperCase());
   if (libView.q)              on.push('"' + libView.q + '"');
   cap.textContent = jots.length + (jots.length === 1 ? " jot" : " jots")
-    + (on.length ? "  \u00b7  " + on.join("  \u00b7  ") : "")
-    + (jots.length !== all.length ? "  \u00b7  of " + all.length : "");
+    + (on.length ? ", " + on.join(", ") : "")
+    + (jots.length !== all.length ? ", of " + all.length : "");
   /* ★★ THE MASTER ±, his ask that it exist "throughout whole database
      architecture". Same affordance at the root as on every node, so there is
      no level of the tree where the gesture stops working. */
@@ -4177,13 +4380,13 @@ function renderLib(){
        answers "what did I write most recently", not "when did this start". */
     const n = j.paragraphs.length;
     const span = n > 1
-      ? "  \u00b7  " + n + " ENTRIES from " + clk(new Date(j.opened_at))
+      ? ", " + n + " ENTRIES from " + clk(new Date(j.opened_at))
       : "";
     b.innerHTML = `<div class="t">${clk(new Date(newestTs(j)))}${dictatedTag(j)}</div>
-      <div><div class="cat">${label(v.category)} &nbsp;&#183;&nbsp; ${showingFun() ? v.fun : v.daypart.toUpperCase()}${span}</div>
+      <div><div class="cat">${label(v.category)}, ${showingFun() ? v.fun : v.daypart.toUpperCase()}${span}</div>
       <div class="pv"></div></div>`;
     b.querySelector(".pv").textContent =
-      j.paragraphs.slice().reverse().map(p => p.text).join("  \u00b7  ");
+      j.paragraphs.slice().reverse().map(p => p.text).join("  /  ");
     b.addEventListener("click", () => enterRoute("reader", () => renderJot(j), { focus:false }));
     return b;
   };
@@ -4221,7 +4424,7 @@ function renderLib(){
     main.innerHTML =
       '<span class="car">' + I["chevron-down"] + '</span>' +
       '<span class="gk"></span>' +
-      '<span class="gn">' + n + " &#183; " + w + 'W</span>' +
+      '<span class="gn">' + n + ", " + w + 'W</span>' +
       '<span class="bar"><i style="width:' + (frac * 100).toFixed(1) + '%"></i></span>';
     main.querySelector(".gk").textContent = text;
     main.onclick = () => {
@@ -4502,7 +4705,7 @@ let patternPeriod = "all";
   const visible = viewJots(load().jots);
   const all = filterPatternJots(visible, patternPeriod);
   libBody.innerHTML = "";
-  libHeading(demoActive() ? "JOT DOE · PATTERNS" : "PATTERNS");
+  libHeading(demoActive() ? "JOT DOE, PATTERNS" : "PATTERNS");
 
   const back = document.createElement("button");
   back.className = "mrow"; back.style.marginBottom = "10px";
@@ -4523,8 +4726,8 @@ let patternPeriod = "all";
   }
   libBody.appendChild(period);
   const periodContext = document.createElement("div"); periodContext.className = "pattern-context";
-  periodContext.textContent = patternPeriod === "year" ? "Period · This year" :
-                              patternPeriod === "90d" ? "Period · Last 90 days" : "Period · All time";
+  periodContext.textContent = patternPeriod === "year" ? "Period: This year" :
+                              patternPeriod === "90d" ? "Period: Last 90 days" : "Period: All time";
   libBody.appendChild(periodContext);
 
   if (!all.length){
@@ -4578,7 +4781,7 @@ let patternPeriod = "all";
   stat("DAYS WRITTEN", String(days.length), days[0] ? "SINCE " + humanDate(days[0]) : "");
   stat("CURRENT STREAK", streak + (streak === 1 ? " DAY" : " DAYS"), "COUNTED BACK FROM TODAY");
   if (longest) stat("LONGEST PAUSE", dur(Math.round(longest)),
-                    longestAt ? "ENDED " + humanDate(longestAt) + " · " + clk(longestAt) : "");
+                    longestAt ? "ENDED " + humanDate(longestAt) + ", " + clk(longestAt) : "");
 
   /* --- the two distributions --------------------------------------------- */
   const chart = (title, pairs, note, sub) => {
@@ -4599,7 +4802,7 @@ let patternPeriod = "all";
         const t = document.createElement("i"); t.textContent = sub[name]; sn.appendChild(t);
       }
       r.querySelector(".bar i").style.width = (n / max * 100).toFixed(1) + "%";
-      r.querySelector(".sc").textContent = n.toLocaleString("en-US") + " · " + percentOf(n, all.length);
+      r.querySelector(".sc").textContent = n.toLocaleString("en-US") + ", " + percentOf(n, all.length);
       libBody.appendChild(r);
     }
     if (note){
@@ -4633,14 +4836,14 @@ function renderJot(j){
   paintNav("reader");
   const v = vector(j);
   libBody.innerHTML = "";
-  libHeading((demoActive() ? "DEMO · " : "") + j.prompt_text.toUpperCase());
+  libHeading((demoActive() ? "DEMO: " : "") + j.prompt_text.toUpperCase());
 
   const back = document.createElement("button");
   back.className = "mrow"; back.style.marginBottom = "6px";
   /* ★ the right-hand label already says how big the jot is; a dictated one says
      where it came from first: "DICTATED · 25 WORDS" (ruled 2026-10-09, "2A").
      Same grey caps, no new row. A typed jot's label is untouched. */
-  back.innerHTML = `<span>&#8592; &nbsp;All jots</span><span class="sub">${isDictated(j) ? "DICTATED &#183; " : ""}${words(j)} ${words(j)===1?"WORD":"WORDS"}</span>`;
+  back.innerHTML = `<span>&#8592; &nbsp;All jots</span><span class="sub">${isDictated(j) ? "DICTATED, " : ""}${words(j)} ${words(j)===1?"WORD":"WORDS"}</span>`;
   back.onclick = () => enterRoute("library", renderLib, { returnToTimeline:true, focus:false });
   libBody.appendChild(back);
 
@@ -4661,7 +4864,7 @@ function renderJot(j){
   if (sg && !demoActive()){
     const sb = document.createElement("button");
     sb.type = "button"; sb.className = "sgtag";
-    sb.innerHTML = `SUGGESTED &nbsp;&#183;&nbsp; <b>${label(sg)}</b> &nbsp;&#183;&nbsp; TAP TO FILE`;
+    sb.innerHTML = `SUGGESTED: <b>${label(sg)}</b>. TAP TO FILE`;
     sb.onclick = () => {
       const st = load();
       const t = st.jots.find(x => x.jot_id === j.jot_id);
@@ -4737,7 +4940,7 @@ ${j.paragraphs.length} timestamped ${j.paragraphs.length===1?"entry":"entries"}.
       if (g <= 0){
         gr.className = "gaprow bad";
         gr.innerHTML = `<span class="gline"></span><span class="gtxt"></span>`;
-        gr.querySelector(".gtxt").textContent = "SAME SECOND · CHECK THIS ROW";
+        gr.querySelector(".gtxt").textContent = "SAME SECOND: CHECK THIS ROW";
         libBody.appendChild(gr);
       } else if (g >= 20){
         gr.className = "gaprow";
@@ -5210,7 +5413,7 @@ function syncStatusLine(){
   const m = Math.max(0, Math.round((Date.now() - Date.parse(t)) / 60000));
   const ago = m < 1 ? "just now" : m < 60 ? m + "m ago"
             : m < 1440 ? Math.round(m/60) + "h ago" : Math.round(m/1440) + "d ago";
-  return SYNC_STATE.line + "  ·  Synced " + ago;
+  return String(SYNC_STATE.line).replace(/\.$/, "") + ". Synced " + ago;
 }
 const sEnc = encodeURIComponent;
 const inList = ids => 'in.(' + ids.map(x => '"' + String(x).replace(/"/g, "") + '"').join(",") + ')';
@@ -5852,7 +6055,7 @@ if ("serviceWorker" in navigator){
         if (!b || !reg.waiting) return;
         b.hidden = false;
         b.classList.add("new");
-        b.textContent = "New version · tap to update";
+        b.textContent = "New version: tap to update";
         b.onclick = () => { reg.waiting.postMessage("skip"); location.reload(); };
       };
       offer();
@@ -5976,10 +6179,56 @@ function refreshHomeMotion(deck){
   refreshHomeMotion.stop = observeJotAccents(deck, ".task:not(.manage-task)");
 }
 
+/* BODY_JUMP (v110, 12/17, his words: "i also want better functionality going
+   from body to midnight"). Body links here as ?prompt=body&from=body (its
+   "What did your body just do?" row) and as ?from=body (its Jot pill).
+   - The prompt opens the pad exactly as a tap on its row does: nothing is
+     written until he types and taps Done, the same as any tap.
+   - Only one of his active prompts opens, and never in the Jot Doe demo.
+   - The query is stripped at once, so a reload or a share is a plain open.
+   - from=body is remembered for this tab (sessionStorage), and a "< Body" link
+     shows in the status line on every page. It closes this tab when the
+     browser allows it (a tab Body opened); otherwise it goes to Body. */
+const BODY_URL = "https://body.midnightjot.com/";
+function bodyJump(){
+  const q = new URLSearchParams(location.search);
+  const want = q.get("prompt"), from = q.get("from");
+  if (from === "body"){ try { sessionStorage.setItem("jot.from", "body"); } catch (_) {} }
+  if (want !== null || from !== null){
+    q.delete("prompt"); q.delete("from");
+    const rest = q.toString();
+    try { history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash); } catch (_) {}
+  }
+  let back = false;
+  try { back = sessionStorage.getItem("jot.from") === "body"; } catch (_) {}
+  document.querySelectorAll("[data-back-body]").forEach(link => {
+    link.hidden = !back;
+    if (link.dataset.bound) return;
+    link.dataset.bound = "1";
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      /* iPhone Safari does not reliably run the close-time save: keep the
+         draft first, as leaving the page by any other way does */
+      try { if (activeRoute === "pad") flushDraftFromDom(); } catch (_) {}
+      try { window.close(); } catch (_) {}
+      setTimeout(() => { location.href = BODY_URL; }, 250);
+    });
+  });
+  /* mechanic HIGH 2, 12/18: on iPhone a link out of the Body app opens in
+     Safari, whose storage is not the installed Jot's. Signed out, a jot written
+     there stays there, so say so; signing in clears the note. */
+  const note = () => document.querySelectorAll("[data-from-note]").forEach(el => { el.hidden = !(back && !auth.signedIn); });
+  note();
+  if (!bodyJump.bound){ bodyJump.bound = true; document.addEventListener("jot-identity-state", note); }
+  if (want && !demoActive() && activePromptItems().some(item => item.id === want))
+    openPad(want, null, true);
+}
+
 window.JotTheme.bind();
 entryGate();
 clock(); setInterval(clock, 15000);   /* < ROTATE_MS so a flip is never missed */
 renderHome();
+bodyJump();
 observeJotAccents(libBody, ".libpagetitle,.library-timeline-heading,.libsection > summary,.grp");
 if (auth.signedIn) syncSchedule(2500);   /* signed in at open -> quiet catch-up */
 </script>
