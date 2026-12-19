@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="v114">
+<html lang="en" data-build="v115">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -22,7 +22,7 @@
 <!-- v114: every icon has a new file name. Chrome reuses the icon it saved for an
      address for 7 days, whatever the file now holds. Change an icon picture =
      change its file name, here, in manifest.json and in sw.js. -->
-<link rel="manifest" href="manifest.json?v=114">
+<link rel="manifest" href="manifest.json?v=115">
 <link rel="icon" type="image/png" sizes="192x192" href="jot-night-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="jot-night-512.png">
 <link rel="apple-touch-icon" href="jot-night-touch.png">
@@ -1244,36 +1244,6 @@ body::before{
 .cog:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .menu.shut{display:none}
 
-/* --- the Patterns screen ------------------------------------------------- */
-.statrow{display:grid;grid-template-columns:1fr auto;grid-template-areas:"k v" "s v";
-  align-items:center;gap:0 12px;padding:11px 2px;border-bottom:1px solid var(--rule)}
-.statrow .sk{grid-area:k;font-size:var(--f0);font-weight:800;
-  letter-spacing:var(--tr-micro);color:var(--muted);text-transform:uppercase}
-.statrow .ss{grid-area:s;font-size:var(--f0);color:var(--muted);
-  letter-spacing:var(--tr-label);text-transform:uppercase;opacity:.75}
-.statrow .sv{grid-area:v;font-size:var(--f4);font-weight:800;color:var(--ink);
-  font-variant-numeric:tabular-nums}
-.sbar{display:grid;grid-template-columns:118px 1fr 74px;align-items:center;
-  gap:9px;padding:5px 2px}
-/* ⚠ was 74px + ellipsis, which cut every window name to "MIDNIGHT ...".
-   the name is the label; truncating it makes the chart unreadable. */
-.sbar .sn{font-size:var(--f0);font-weight:700;letter-spacing:var(--tr-label);
-  color:var(--muted);text-transform:uppercase;line-height:1.25}
-.sbar .sn i{display:block;font-style:normal;font-weight:700;opacity:.62;
-  letter-spacing:0;text-transform:none}
-@media (max-width:420px){ .sbar{grid-template-columns:96px 1fr 68px} }
-.sbar .bar{height:9px;border-radius:5px;background:var(--rule);overflow:hidden}
-.sbar .bar i{display:block;height:100%;background:var(--accent);border-radius:5px}
-.sbar .sc{font-size:var(--f1);font-weight:700;color:var(--muted);
-  font-variant-numeric:tabular-nums;text-align:right}
-.pattern-period{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 14px}
-.pattern-period button{min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;
-  background:var(--card);color:var(--muted);font:800 var(--f0)/1 'Manrope',sans-serif;
-  letter-spacing:var(--tr-label);text-transform:uppercase;cursor:pointer}
-.pattern-period button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.pattern-context{font-size:var(--f1);font-weight:800;letter-spacing:var(--tr-label);
-  color:var(--accent);text-transform:uppercase;margin:0 0 8px}
-
 /* ⚠⚠ MEASURE. Measured on a 1280px window: 740px of text = ~90 CHARACTERS
    PER LINE. Comfortable prose is 45-75; past about 80 the eye loses its place
    on the return sweep and long entries become work to read. The column itself
@@ -1569,7 +1539,6 @@ header,#padtop,#libtop{min-height:58px}
 .seg{border:1px solid color-mix(in srgb,var(--atelier-edge) 70%,transparent)}
 .segbtn.on{box-shadow:0 1px 4px rgb(25 25 25 / .1)}
 .vchip{border-color:var(--atelier-edge);background:var(--atelier-surface)}
-.statrow{padding-inline:10px;border-radius:12px}
 .padbar button{border-color:var(--atelier-edge);box-shadow:var(--atelier-shadow)}
 
 /* The pad is paper, not a textbox. Hide the browser rail and offer a quiet
@@ -1897,9 +1866,6 @@ header,#libtop{min-height:52px}
 .libsection{border:0;border-radius:18px;background:var(--card)}
 .libsection .section-sub{font-weight:500}
 .fsl,.fsv{letter-spacing:.2px}
-.statrow{border:0;border-radius:18px;background:var(--card)}
-.statrow .sk{font-weight:600;letter-spacing:.2px}
-.statrow .sv{font-weight:600;letter-spacing:-.02em}
 .seg{border:0;border-radius:9px;background:var(--fill);padding:2px}
 .segbtn{border-radius:7px;font-weight:500;letter-spacing:0;text-transform:none}
 .segbtn.on{background:var(--paper);color:var(--ink);box-shadow:0 3px 8px rgb(0 0 0 / .12),0 3px 1px rgb(0 0 0 / .04)}
@@ -1911,9 +1877,6 @@ header,#libtop{min-height:52px}
 .gmain .gk{font-weight:600;letter-spacing:.2px}
 .gmain .gn{font-weight:500;letter-spacing:0}
 .gmain .bar{background:var(--fill)}
-.pattern-period button{border:0;background:var(--fill);color:var(--ink);font-weight:600;letter-spacing:0}
-.pattern-period button.on{background:var(--press);color:#fff}
-.pattern-context{font-weight:600;letter-spacing:0}
 .mrow{border:0}
 .jrow{border-color:var(--hair)}
 .jrow .cat{font-weight:600}
@@ -2012,6 +1975,152 @@ header,#libtop{min-height:52px}
   -webkit-mask:url("data:image/png;base64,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") left center/contain no-repeat;
   mask:url("data:image/png;base64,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") left center/contain no-repeat}
 .brand .bsub{display:none}
+
+/* PATTERNS, v115 (12/19). One picture per section, one sentence above it, room between them: the
+   pacing of his own site. Cards are quiet; the boldness is in one place, the midnight calendar.
+   Section colours are a set checked for colour blindness in both themes, and every one of them
+   also carries its name. */
+#libbody:has(.pt){container:ptlib / inline-size}   /* sizes follow the room left beside the drawer, not the window */
+#libbody{--pt-jot:#257DE0;--pt-track:#E8E8ED}
+:root[data-theme="dark"] #libbody{--pt-jot:#338CED;--pt-track:#2C2C2E}
+#libbody [data-area="warm"]{--c:#F47230} #libbody [data-area="body"]{--c:#00A583}
+#libbody [data-area="eat"]{--c:#E09A00} #libbody [data-area="mind"]{--c:#6A4CE2}
+#libbody [data-area="family"]{--c:#E35A93} #libbody :is([data-area="misc"],[data-area="log"]){--c:#86868B}
+:root[data-theme="dark"] #libbody [data-area="warm"]{--c:#E76624} :root[data-theme="dark"] #libbody [data-area="body"]{--c:#00A888}
+:root[data-theme="dark"] #libbody [data-area="eat"]{--c:#D28E05} :root[data-theme="dark"] #libbody [data-area="mind"],.ptnight [data-area="mind"]{--c:#9887EF}
+:root[data-theme="dark"] #libbody [data-area="family"]{--c:#E24D8B}
+
+.libpagetitle:has(+ .ptback){margin:10px 0 0;padding:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.025em;color:var(--ink);text-transform:none}
+.mrow.ptback{display:flex;width:auto;min-height:44px;margin:0 0 6px;padding:0;gap:10px;justify-content:flex-start;align-items:center;background:none;border:0;box-shadow:none;
+  color:var(--accent);font-size:17px;font-weight:400;letter-spacing:-.02em;text-transform:none}
+.mrow.ptback span{text-transform:none}
+.mrow.ptback .sub{color:var(--muted);font-size:15px;font-weight:400;letter-spacing:0;text-transform:none}
+@media (hover:hover){ .mrow.ptback:hover{background:none;box-shadow:none;transform:none} }
+
+/* the one control: it scrolls away with the title, so nothing sits on top of a chart */
+.ptperiod{display:grid;grid-template-columns:repeat(3,1fr);max-width:420px;padding:2px;border-radius:10px;
+  background:var(--fill)}
+.ptback ~ .mrow{margin-bottom:14px}
+.ptperiod button{min-height:44px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:15px;font-weight:500;letter-spacing:-.01em;cursor:pointer;transition:background-color .2s var(--ease-apple)}
+.ptperiod button.on{background:var(--paper);font-weight:600;box-shadow:0 3px 8px rgb(0 0 0 / .12),0 1px 1px rgb(0 0 0 / .04)}
+:root[data-theme="dark"] .ptperiod button.on{background:#636366}
+
+.pt{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:72px;max-width:1120px;margin:40px 0 96px;color:var(--ink)}
+.ptsec{min-width:0}
+.ptsec h2{margin:0;font-size:28px;line-height:1.14;font-weight:700;letter-spacing:-.022em;color:var(--ink)}
+.ptline{margin:6px 0 20px;max-width:34em;font-size:17px;line-height:1.4;letter-spacing:-.02em;color:var(--muted);text-wrap:pretty}
+.ptsec h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.ptfoot{margin:12px 4px 0;font-size:13px;line-height:1.4;color:var(--muted)}
+.ptnone{margin:0;font-size:17px;color:var(--muted)}
+.ptcard{padding:20px;border-radius:22px;background:var(--card)}
+:root:not([data-theme="dark"]) .ptcard{background:#FFFFFF;box-shadow:0 0 0 1px rgb(0 0 0 / .05),0 1px 3px rgb(0 0 0 / .05)}
+.ptaxis{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pt :is(button,svg):focus-visible,.ptperiod button:focus-visible,.ptretry:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ptretry{min-height:44px;margin:0 0 60px;padding:0 18px;border:0;border-radius:980px;background:var(--fill);color:var(--accent);font-size:15px;font-weight:500;cursor:pointer}
+
+/* 1. every day: midnight in both themes */
+.ptnight{--ink:#F5F5F7;--muted:#A6ACC2;--lit:#F4F1E6;--dark:#2A3049;color:var(--ink);border-radius:28px;padding:18px 12px 22px;
+  background:radial-gradient(120% 90% at 78% -10%,#27305A 0,#141A33 46%,#0B0F20 100%)}
+:root[data-theme="dark"] .ptnight{box-shadow:inset 0 0 0 1px rgb(255 255 255 / .07)}
+.ptcalhead{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.ptcalhead strong{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.ptcalhead button{width:44px;height:44px;border:0;border-radius:50%;background:rgb(255 255 255 / .1);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ptcalhead .next svg{transform:scaleX(-1)}
+.ptcalhead button:disabled{opacity:.28;cursor:default}
+.ptweek,.ptgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.ptweek{margin:14px 0 4px;font-size:12px;font-weight:500;color:var(--muted);text-align:center}
+.ptday{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:5px 0 13px;border:0;border-radius:14px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.ptday b{display:block;width:min(36px,78%)}
+.ptday svg{display:block;width:100%;height:auto;overflow:visible}
+.ptday em{font-style:normal;font-size:12px;line-height:1.2;color:var(--muted);font-variant-numeric:tabular-nums}
+.ptday.today em{color:#FFF;font-weight:700}
+.ptday.on{background:rgb(255 255 255 / .13)} .ptday.on em{color:#FFF}
+.ptday.later{opacity:.4;cursor:default}
+.ptday u,.ptkey u{width:5px;height:5px;border-radius:50%;background:#6FB2FF}
+.ptday u{position:absolute;bottom:5px}
+.pm-dark{fill:var(--dark)} .pm-lit{fill:var(--lit)} .pm-off{fill:#59618A}
+.ptkey{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--muted)}
+.ptkey span{display:inline-flex;align-items:center;gap:6px} .ptkey svg{width:14px;height:14px}
+.ptone{margin:20px 8px 0;padding-top:20px;border-top:1px solid rgb(255 255 255 / .12)}
+.ptone h3{display:flex;align-items:baseline;gap:8px;font-size:22px;font-weight:700;color:var(--ink)}
+.ptone h3 span{font-size:15px;font-weight:400;color:var(--muted)}
+.ptfacts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:15px;color:var(--muted)} .ptfacts b{color:var(--ink);font-weight:600}
+.ptareas{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:15px}
+.ptareas li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:2px 12px;align-items:baseline;font-size:15px;line-height:1.35}
+.ptareas i{grid-column:1/-1;margin-top:3px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c) var(--p),rgb(255 255 255 / .12) 0)}
+.ptareas span{font-weight:500} .ptareas em{font-style:normal;color:var(--muted)}
+.ptjots{margin-top:18px;display:grid;gap:8px} .ptjots p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.ptjot{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:baseline;min-height:44px;padding:12px 14px;border:0;border-radius:14px;background:rgb(255 255 255 / .08);color:var(--ink);font-size:15px;line-height:1.35;text-align:left;cursor:pointer}
+.ptjot time{font-size:13px;color:#8FC3FF;font-variant-numeric:tabular-nums}
+.ptjot span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ptnight :focus-visible{outline-color:#8FC3FF!important}
+
+/* 2. habits */
+.ptcards{display:grid;gap:14px}
+.ptareahead{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.ptsec .ptareahead h3{flex:1;font-size:20px} .ptareahead strong{font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ptring{width:44px;height:44px;flex:none;transform:rotate(-90deg)} .ptring circle{fill:none;stroke-width:8}
+.ptring .bg{stroke:color-mix(in srgb,var(--c) 20%,transparent)} .ptring .fg{stroke:var(--c);stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--off)}
+.pthabit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:9px 0 0}
+.pthabit .n{font-size:15px;overflow-wrap:anywhere;letter-spacing:-.01em} .pthabit .p{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.strip{position:relative;grid-column:1/-1;display:flex;gap:2px;height:18px;touch-action:pan-y} .strip::after{content:"";position:absolute;inset:-13px 0}
+.strip .c{flex:1;min-width:0;border-radius:4px;background:color-mix(in srgb,var(--c) calc(var(--o,1)*100%),var(--pt-track))}
+.strip .no{background:var(--pt-track)} .strip .none{background:none;box-shadow:inset 0 0 0 1px var(--pt-track)}
+
+/* 3. weight */
+.ptread{margin-bottom:10px;font-size:17px;color:var(--muted)} .ptread b{font-size:34px;font-weight:700;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums} .ptread span{margin-left:6px;font-size:15px}
+.ptweight{display:block;width:100%;height:auto;border-radius:8px;overflow:visible;touch-action:pan-y;cursor:crosshair}
+.ptweight text{font-size:calc(12px*var(--k,1.6));fill:var(--muted);font-variant-numeric:tabular-nums}
+.ptweight .grid{stroke:var(--hair);stroke-width:1} .ptweight .line{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.ptweight .dot{fill:var(--c)} .ptweight .now{fill:var(--c);stroke:var(--card);stroke-width:3}
+.ptweight .pace{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 5} .ptweight .cross{stroke:var(--muted);stroke-width:1;opacity:0} .ptweight .cross.on{opacity:.7}
+.ptdash{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:13px;color:var(--muted)} .ptdash i{width:20px;border-top:2px dashed var(--muted)}
+
+/* 4. movement, and 8. words: the same bar */
+.ptrow3{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:end;padding:0 0 18px} .ptrow3 + .ptaxis{margin-left:88px;margin-top:-8px} .ptrow3 span{font-size:13px;color:var(--muted)}
+.bars{touch-action:pan-y;display:flex;align-items:flex-end;gap:2px;height:56px;border-bottom:1px solid var(--hair)} .bars.tall{height:150px}
+.bars .v{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.bars i{display:block;width:100%;max-width:26px;height:max(var(--h),3px);border-radius:4px 4px 0 0;background:var(--c,var(--pt-jot))} .bars .zero i{height:0}
+
+/* 5. the dial */
+.ptdial{padding:16px 12px} .ptdial svg{display:block;width:100%;max-width:380px;margin:0 auto}
+.ptdial text{font-size:calc(11.5px*var(--k,1));fill:var(--muted)} .ptdial .big{font-size:24px;font-weight:700;letter-spacing:-.03em;fill:var(--ink)} .ptdial .sub{font-size:calc(12px*var(--k,1))}
+.ptsect{cursor:pointer} .ptsect .hit{fill:transparent} .ptsect .bg{fill:var(--pt-track);opacity:.6} .ptsect .fg{fill:var(--pt-jot);opacity:.55} .ptsect.on .fg{opacity:1} .ptsect.on .bg{opacity:1}
+
+/* 6. about, and 7. together: the same track */
+.ptabout{padding:8px 20px}
+.ptabout button{display:grid;grid-template-columns:1fr auto;gap:8px 12px;width:100%;min-height:58px;align-content:center;padding:10px 0;border:0;border-bottom:1px solid var(--hair);background:none;color:var(--ink);font-size:17px;letter-spacing:-.02em;text-align:left;cursor:pointer}
+.ptabout button:last-child{border-bottom:0} .ptabout em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.ptabout i,.pttwo i{grid-column:1/-1;display:block;height:8px;border-radius:4px;background:var(--pt-track);overflow:hidden}
+.ptabout i b,.pttwo i b{display:block;width:var(--w);height:100%;border-radius:4px;background:var(--pt-jot)}
+.pttwo{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:end;padding:6px 0 20px} .pttwo.no{padding-bottom:4px}
+.pttwo span{font-size:13px;color:var(--muted)} .pttwo strong{font-size:34px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums} .pttwo i{height:14px;border-radius:7px} .pttwo i b{border-radius:7px} .pttwo.no i b{background:#86868B}
+.ptfigs{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:24px;padding-top:20px;border-top:1px solid var(--hair)} .ptfigs b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em} .ptfigs span{font-size:13px;color:var(--muted)}
+
+.pttip{position:absolute;z-index:5;left:0;top:0;padding:7px 11px;border-radius:10px;background:#1D1D1F;color:#F5F5F7;font-size:13px;font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-92%);transition:opacity .14s,transform .14s var(--ease-apple)}
+:root[data-theme="dark"] .pttip{background:#F5F5F7;color:#1D1D1F} .pttip.on{opacity:1;transform:translate(-50%,-100%)}
+
+/* each section arrives once, then holds still */
+.anim .ptsec{opacity:0;transform:translateY(22px)} .anim .ptsec.in{opacity:1;transform:none;transition:opacity .7s var(--ease-apple),transform .7s var(--ease-apple)}
+.anim .ptsec .fg[style]{stroke-dashoffset:var(--len)} .anim .ptsec.in .fg[style]{stroke-dashoffset:var(--off);transition:stroke-dashoffset 1.1s .15s var(--ease-apple)}
+
+@container ptlib (min-width:820px){
+  /* the title, the way back and the control stand on the same left edge as the page */
+  .libpagetitle:has(+ .ptback),.mrow.ptback,.ptback ~ .mrow,.ptretry{width:100%;max-width:1120px;margin-inline:auto} .ptback ~ .mrow{display:flex}
+  .ptperiod{margin-left:max(0px,(100% - 1120px)/2)} .ptretry{display:block;width:auto}
+  .libpagetitle:has(+ .ptback){font-size:48px} .bars{height:76px} .bars.tall{height:190px}
+  .pt{grid-template-columns:repeat(2,minmax(0,1fr));gap:104px 28px;margin:56px auto 140px} .pt > :is(.wide,.ptnone){grid-column:1/-1}
+  .ptsec:not(.wide){display:flex;flex-direction:column} .ptsec:not(.wide) > .ptcard{flex:1}
+  .ptsec h2{font-size:34px} .ptline{font-size:19px}
+  .ptnight{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding:28px 32px 30px}
+  .ptone{margin:0;padding:8px 0 0 32px;border-top:0;border-left:1px solid rgb(255 255 255 / .12)} .ptday b{width:min(46px,78%)}
+  .ptcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} .ptcard{padding:24px} .ptabout{padding:10px 24px}
+  .ptfigs{grid-template-columns:repeat(4,1fr)}
+}
+@container ptlib (max-width:310px){ .ptareas li{grid-template-columns:96px minmax(0,1fr)} .ptnight{padding-inline:8px} }
+@media (prefers-reduced-motion:reduce){ .pttip,.ptperiod button{transition:none} }
+@media print{ .anim .ptsec{opacity:1;transform:none} .anim .ptsec .fg[style]{stroke-dashoffset:var(--off)} }
+@media (forced-colors:active){ .strip .c:not(.no,.none),.bars i,.ptabout i b,.pttwo i b{background:CanvasText} }
 </style>
 </head>
 <body>
@@ -2083,7 +2192,7 @@ header,#libtop{min-height:52px}
        rendered and renaming it would touch five sites for no user benefit. -->
   <button class="drow" type="button" data-nav="write"><b>Jot</b><span>The questions</span></button>
   <button class="drow" type="button" data-nav="library"><b>Library</b><span>Every jot, searchable</span></button>
-  <button class="drow" type="button" data-nav="patterns"><b>Patterns</b><span>When and what</span></button>
+  <button class="drow" type="button" data-nav="patterns"><b>Patterns</b><span>Your days, charted</span></button>
   <button class="drow" type="button" data-nav="account"><b>Account</b><span id="dAcctSub">Sign in and sync</span></button>
   <button class="drow" type="button" data-nav="data"><b>Data</b><span>Import and export</span></button>
   <button class="drow" type="button" data-nav="demo" id="dDemo"><b>Demo <span class="dbadge" hidden>Active</span></b><span>Jot Doe, five years</span></button>
@@ -4720,179 +4829,7 @@ function suggest(j){
   return bestScore >= 2 ? best : null;
 }
 
-/* ★★★ PATTERNS — the distribution, which the chips cannot show.
-   His own framing 2026-08-14: "user gets to see analysis or conduct analysis
-   further." The filter bar answers "show me X"; it cannot answer "when do I
-   write, and about what" without eight taps and holding eight counts in your
-   head.
-
-   ★★ THE DAYPART HISTOGRAM IS THE ONE THAT EARNS THIS SCREEN, and it earns it
-   because of a schema decision: the eight buckets are EQUAL 3-HOUR BLOCKS, so
-   a raw count IS A RATE rather than an artifact of bucket width. Unequal
-   buckets would make this chart a lie.
-
-   ⚠ Nothing new is stored. Every number here is a reduce over load(), which is
-   the payoff of writing the derived columns at insert.
-   ⚠ It also serves BOTH readings of what jot is for - measurement wants the
-   distribution, re-experiencing wants "the longest I went without writing" -
-   so it is safe to build while that question is still his to answer. */
-/* PATTERN_VIEW_PURE_START */
-function filterPatternJots(rows, period, now=new Date()){
-  if (period === "all") return rows.slice();
-  const end = new Date(now);
-  let start;
-  if (period === "year") start = new Date(end.getFullYear(), 0, 1);
-  else if (period === "90d") start = new Date(end.getTime() - 89 * 86400000);
-  else return rows.slice();
-  return rows.filter(row => {
-    const stamp = new Date(row.opened_at);
-    return stamp >= start && stamp <= end;
-  });
-}
-
-function humanDate(value){
-  const date = value instanceof Date ? value : new Date(String(value).slice(0, 10) + "T12:00:00");
-  const names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  return `${names[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
-}
-
-function percentOf(value, total){
-  return total ? Math.round(value / total * 100) + "%" : "0%";
-}
-/* PATTERN_VIEW_PURE_END */
-let patternPeriod = "all";
-
- function renderStats(){
-  paintNav("patterns");
-  const visible = viewJots(load().jots);
-  const all = filterPatternJots(visible, patternPeriod);
-  libBody.innerHTML = "";
-  libHeading(demoActive() ? "JOT DOE, PATTERNS" : "PATTERNS");
-
-  const back = document.createElement("button");
-  back.className = "mrow"; back.style.marginBottom = "10px";
-  back.innerHTML = `<span>&#8592; &nbsp;All jots</span><span class="sub">${visible.length.toLocaleString("en-US")} ${visible.length===1?"JOT":"JOTS"}</span>`;
-  back.onclick = () => enterRoute("library", renderLib, { returnToTimeline:true, focus:false });
-  libBody.appendChild(back);
-  /* his ask 8/28: leave the demo without navigating away from Patterns first.
-     sits directly under All jots, and only while the demo is open. */
-  if (demoActive()) libBody.appendChild(mkExitDemoRow());
-
-  const period = document.createElement("div"); period.className = "pattern-period";
-  for (const [value, text] of [["all","All time"],["year","This year"],["90d","90 days"]]){
-    const button = document.createElement("button"); button.type = "button";
-    button.textContent = text; button.className = value === patternPeriod ? "on" : "";
-    button.setAttribute("aria-pressed", String(value === patternPeriod));
-    button.onclick = () => { patternPeriod = value; renderStats(); };
-    period.appendChild(button);
-  }
-  libBody.appendChild(period);
-  const periodContext = document.createElement("div"); periodContext.className = "pattern-context";
-  periodContext.textContent = patternPeriod === "year" ? "Period: This year" :
-                              patternPeriod === "90d" ? "Period: Last 90 days" : "Period: All time";
-  libBody.appendChild(periodContext);
-
-  if (!all.length){
-    const e = document.createElement("div");
-    e.className = "empty"; e.textContent = "No jots in this period.";
-    libBody.appendChild(e); return;
-  }
-
-  /* --- the numbers, all derived ------------------------------------------ */
-  const byDate = new Map(), byCat = new Map(), byPart = new Map();
-  /* ⚠ NOT named `words` - that is the module-level function words(j), and a
-     local of the same name shadows it inside this scope. Caught before it ran. */
-  let totalWords = 0;
-  for (const j of all){
-    const v = vector(j), w = words(j);
-    totalWords += w;
-    byDate.set(v.date, (byDate.get(v.date) || 0) + w);
-    byCat.set(v.category, (byCat.get(v.category) || 0) + 1);
-    byPart.set(v.daypart, (byPart.get(v.daypart) || 0) + 1);
-  }
-  const days = [...byDate.keys()].sort();
-
-  /* ⚠ STREAK IS COUNTED BACK FROM TODAY, not "longest run anywhere". A streak
-     that already ended is a different fact and would read as current. */
-  const dayKey = d => d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
-  let streak = 0;
-  for (let d = new Date(); ; d.setDate(d.getDate() - 1)){
-    if (byDate.has(dayKey(d))) streak++;
-    else if (streak || dayKey(d) !== dayKey(new Date())) break;  /* today may be blank */
-    if (streak > 400) break;
-  }
-
-  /* longest pause BETWEEN consecutive entries, corpus-wide */
-  const stamps = all.map(j => new Date(newestTs(j))).sort((a,b) => a - b);
-  let longest = 0, longestAt = null;
-  for (let i = 1; i < stamps.length; i++){
-    const g = (stamps[i] - stamps[i-1]) / 1000;
-    if (g > longest){ longest = g; longestAt = stamps[i]; }
-  }
-
-  const stat = (k, v, sub) => {
-    const d = document.createElement("div");
-    d.className = "statrow";
-    d.innerHTML = `<span class="sk"></span><span class="sv"></span><span class="ss"></span>`;
-    d.querySelector(".sk").textContent = k;
-    d.querySelector(".sv").textContent = v;
-    d.querySelector(".ss").textContent = sub || "";
-    libBody.appendChild(d);
-  };
-  stat("WORDS", totalWords.toLocaleString(), `${Math.round(totalWords/days.length)} / DAY`);
-  stat("DAYS WRITTEN", String(days.length), days[0] ? "SINCE " + humanDate(days[0]) : "");
-  stat("CURRENT STREAK", streak + (streak === 1 ? " DAY" : " DAYS"), "COUNTED BACK FROM TODAY");
-  if (longest) stat("LONGEST PAUSE", dur(Math.round(longest)),
-                    longestAt ? "ENDED " + humanDate(longestAt) + ", " + clk(longestAt) : "");
-
-  /* --- the two distributions --------------------------------------------- */
-  const chart = (title, pairs, note, sub) => {
-    const h = document.createElement("div");
-    h.className = "flab"; h.style.margin = "22px 0 8px";
-    h.textContent = title;
-    libBody.appendChild(h);
-    const max = Math.max(...pairs.map(p => p[1]), 1);
-    for (const [name, n] of pairs){
-      const r = document.createElement("div");
-      r.className = "sbar";
-      r.innerHTML = `<span class="sn"></span><span class="bar"><i></i></span><span class="sc"></span>`;
-      const sn = r.querySelector(".sn");
-      sn.textContent = name;
-      /* the window names are evocative, not descriptive - "Back Drift" says
-         nothing about when. The hours do. */
-      if (sub && sub[name]){
-        const t = document.createElement("i"); t.textContent = sub[name]; sn.appendChild(t);
-      }
-      r.querySelector(".bar i").style.width = (n / max * 100).toFixed(1) + "%";
-      r.querySelector(".sc").textContent = n.toLocaleString("en-US") + ", " + percentOf(n, all.length);
-      libBody.appendChild(r);
-    }
-    if (note){
-      const nn = document.createElement("div");
-      nn.className = "empty"; nn.style.padding = "8px 2px 0";
-      nn.textContent = note;
-      libBody.appendChild(nn);
-    }
-  };
-
-  chart("BY CATEGORY",
-        allCategoryIds().filter(c => byCat.get(c)).map(c => [label(c), byCat.get(c)]));
-
-  /* ★ day parts in CLOCK order, never sorted by size - the shape of the day is
-     the information, and re-ordering it destroys exactly that. */
-  /* derived from DAYPARTS, never typed - the ranges cannot drift from the
-     buckets they describe. */
-  const hr = m => { const h = Math.floor(m / 60) % 24;
-    return (h % 12 === 0 ? 12 : h % 12) + (h < 12 ? "am" : "pm"); };
-  const spans = {};
-  DAYPARTS.forEach((p, i) => {
-    const name = showingFun() ? p[2] : p[1].toUpperCase();
-    spans[name] = hr(p[0]) + "-" + hr(DAYPARTS[(i + 1) % DAYPARTS.length][0]);
-  });
-  chart("BY WINDOW",
-        DAYPARTS.map(p => [showingFun() ? p[2] : p[1].toUpperCase(), byPart.get(p[1]) || 0]),
-        "Each window covers the same three hours, shown in clock order.", spans);
-}
+/* PATTERNS moved to patterns.js on 12/19 (v115), with its styles in patterns.css. */
 
 function renderJot(j){
   paintNav("reader");
@@ -5025,6 +4962,586 @@ ${j.paragraphs.length} timestamped ${j.paragraphs.length===1?"entry":"entries"}.
      last, under the entries, where a destructive act belongs. */
   if (!demoActive()) libBody.appendChild(del);
 }
+/* PATTERNS, v115 (12/19). His words: "take my jot patterns section and visualize that data so
+   much better ... it absorbs body's data too. so my jots and my body ticks ... prioritizing data
+   visualization ... Apple style ... when i'm scrolling, I don't feel overwhelmed."
+   One picture per section, one plain sentence above it, a lot of room between them.
+
+   Two sources, both his:
+   - jots: the same store every other screen reads (load, viewJots, vector).
+   - Body: body_day, body_habit and body_goal in the same Supabase project, read with his own
+     sign-in. READ ONLY: nothing here ever writes to Body. Row level security answers only his
+     account, so anyone else gets empty lists and sees the jot sections alone.
+   Nothing new is stored but a copy of those rows on this device (jot.body), so the page opens
+   with no signal. It goes when he signs out. Notes and food never leave Body. */
+/* PATTERN_VIEW_PURE_START */
+const PT_DAY = 86400000;
+const PT_MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const PT_MONTH = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const PT_DOW = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+/* days are "YYYY-MM-DD" strings, and arithmetic on them runs at noon UTC, so a clock change never eats one */
+const ptNoon = day => { const p = day.split("-").map(Number); return Date.UTC(p[0], p[1] - 1, p[2], 12); };
+const ptAdd = (day, n) => new Date(ptNoon(day) + n * PT_DAY).toISOString().slice(0, 10);
+const ptDiff = (a, b) => Math.round((ptNoon(b) - ptNoon(a)) / PT_DAY);
+const ptDow = day => new Date(ptNoon(day)).getUTCDay();
+const ptKey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const ptShort = day => PT_MON[+day.slice(5, 7) - 1] + " " + (+day.slice(8, 10));
+const ptRange = (from, to) => { const out = []; for (let d = from; d <= to; d = ptAdd(d, 1)) out.push(d); return out; };
+
+function filterPatternJots(rows, period, now=new Date()){
+  let start;
+  if (period === "year") start = new Date(now.getFullYear(), 0, 1);
+  else if (period === "90d" || period === "30d"){
+    /* whole calendar days, today included: the jots and the habit marks then cover the same days */
+    start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (period === "90d" ? 89 : 29));
+  }
+  else return rows.slice();
+  return rows.filter(row => {
+    const stamp = new Date(row.opened_at);
+    return stamp >= start && stamp <= now;
+  });
+}
+
+function humanDate(value){
+  const date = value instanceof Date ? value : new Date(String(value).slice(0, 10) + "T12:00:00");
+  return `${PT_MON[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+}
+
+function percentOf(value, total){
+  return total ? Math.round(value / total * 100) + "%" : "0%";
+}
+
+/* one mark per day, week, month or year: whichever keeps a row readable at this length */
+function ptBuckets(from, to){
+  const days = ptDiff(from, to) + 1;
+  if (days <= 31) return { unit:"day", list:ptRange(from, to).map(d => ({ from:d, to:d, label:ptShort(d) })) };
+  const out = [];
+  if (days <= 27 * 7){
+    for (let a = from; a <= to; ){
+      const end = ptAdd(a, 6 - ptDow(a)), b = end < to ? end : to;   /* Sunday to Saturday, as Body's weeks run */
+      out.push({ from:a, to:b, label:"Week of " + ptShort(a) }); a = ptAdd(b, 1);
+    }
+    return { unit:"week", list:out };
+  }
+  const byMonth = days <= 36 * 31;
+  for (let a = from; a <= to; ){
+    const y = +a.slice(0, 4), m = +a.slice(5, 7);
+    const next = byMonth ? (m === 12 ? (y + 1) + "-01-01" : y + "-" + String(m + 1).padStart(2, "0") + "-01") : (y + 1) + "-01-01";
+    const end = ptAdd(next, -1), b = end < to ? end : to;
+    out.push({ from:a, to:b, label:byMonth ? PT_MON[m - 1] + " " + y : String(y) }); a = next;
+  }
+  return { unit:byMonth ? "month" : "year", list:out };
+}
+
+/* ---------- Body's rules, the same ones its Week view uses ----------
+   checks["h:<id>"]: true = ticked, "x" = a cross on a two-state habit, false or missing = not marked.
+   A tick = miss habit (inverted) is kept when the day was opened and it was NOT ticked.
+   Three differences, on purpose, because this page reads across weeks:
+   1. "Within 1000 / 1500 / 2000" are three levels of one thing and only one is ticked a day, so they
+      count once here (any of them ticked = kept). Counted apart, no day could ever be complete.
+   2. A day nothing was marked on says nothing, so it is left out instead of scored as all missed.
+   3. Archived habits are left out everywhere, past weeks included. */
+const PT_AREAS = [["Warm up","Warm Up","warm"],["Body","Body","body"],["Eating","Eating","eat"],["Mind","Mind and Money","mind"],["Family","Family","family"],["Misc","Other","misc"]];
+const ptLogged = row => !!row && !!row.checks && Object.keys(row.checks).some(k => k.startsWith("h:"));
+
+function ptHabits(rows, days, today){
+  const live = (rows || []).filter(h => h.active !== false && !h.archived_at);
+  const firstMark = ids => { let a = null; for (const d of days) if (ids.some(id => { const v = (d.checks || {})["h:" + id]; return v === true || v === "x"; }) && (!a || d.day < a)) a = d.day; return a; };
+  const made = h => h.created_at ? ptKey(new Date(h.created_at)) : null;
+  const out = [], levels = [];
+  for (const h of live){
+    const m = /^within\s+([\d,]+)$/i.exec(String(h.label).trim());
+    if (m && h.mode !== "log" && !h.inverted){ levels.push({ h, cal:+m[1].replace(/,/g, "") }); continue; }
+    out.push({ ids:[h.id], label:h.label, area:PT_AREAS.some(a => a[0] === h.area) ? h.area : "Misc", log:h.mode === "log", inverted:!!h.inverted && h.mode !== "log", sort:h.sort ?? 1e9, made:made(h) });
+  }
+  if (levels.length === 1) out.push({ ids:[levels[0].h.id], label:levels[0].h.label, area:"Eating", log:false, inverted:false, sort:levels[0].h.sort ?? 1e9, made:made(levels[0].h) });
+  else if (levels.length){
+    levels.sort((a, b) => a.cal - b.cal);
+    out.push({ ids:levels.map(l => l.h.id), cals:levels.map(l => l.cal), label:"Calorie Limit", area:"Eating", log:false, inverted:false,
+      sort:Math.min(...levels.map(l => l.h.sort ?? 1e9)), made:levels.map(l => made(l.h)).filter(Boolean).sort()[0] || null });
+  }
+  for (const h of out){ const f = firstMark(h.ids); h.start = h.made && f ? (f < h.made ? f : h.made) : (f || h.made || today); }
+  return out.sort((a, b) => a.sort - b.sort);
+}
+
+/* "kept" | "missed" | "" (not a day that counts for it) */
+function ptStatus(h, row, day, today){
+  if (!ptLogged(row) || day < h.start) return "";
+  const vals = h.ids.map(id => row.checks["h:" + id]), on = vals.some(v => v === true);
+  if (h.inverted) return on ? "missed" : "kept";
+  if (on) return "kept";
+  return day === today && !vals.some(v => v === "x") ? "" : "missed";   /* today is not over yet */
+}
+
+function ptDayScore(habits, row, day, today){
+  let kept = 0, total = 0;
+  for (const h of habits){
+    if (h.log || day < h.start) continue;
+    total++;
+    if (ptStatus(h, row, day, today) === "kept") kept++;
+  }
+  return { kept, total, share:total ? kept / total : 0 };
+}
+
+/* a tick = miss habit is kept by NOT doing it, so it is always named that way round */
+const ptName = h => h.inverted ? "No " + h.label : h.label;
+
+/* the lit part of a moon of radius r, by AREA: share 0.5 is exactly half the disc */
+function ptMoonPath(share, r){
+  const f = Math.max(0, Math.min(1, share));
+  if (f <= 0) return "";
+  const rx = (r * Math.abs(1 - 2 * f)).toFixed(2);
+  return `M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx} ${r} 0 0 ${f < .5 ? 0 : 1} 0 ${-r}Z`;
+}
+
+/* 3 to 5 round gridlines that hold every value */
+function ptTicks(lo, hi){
+  const span = Math.max(1, hi - lo), step = [1, 2, 5, 10, 20, 50, 100].find(s => span / s <= 4) || 200;
+  const out = [];
+  for (let v = Math.floor(lo / step) * step; out.length < 2 || out[out.length - 1] < hi; v += step) out.push(v);
+  return out;
+}
+/* PATTERN_VIEW_PURE_END */
+
+const ptEsc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const ptN = (n, one, many) => n.toLocaleString("en-US") + " " + (n === 1 ? one : many || one + "s");
+const ptHour = h => ((h % 12) || 12) + " " + (h < 12 ? "AM" : "PM");
+const ptTip = (tip, inner, cls, style) => `<span class="${cls}" data-tip="${ptEsc(tip)}"${style ? ` style="${style}"` : ""}>${inner || ""}</span>`;
+
+let patternPeriod = "90d";
+let ptStill = false;    /* true while the page redraws in place */
+let ptPick = null;      /* the day showing under the moons */
+let ptMonth = null;     /* the month showing, "YYYY-MM" */
+
+/* ---------- Body's rows ---------- */
+const PT_BODY = "jot.body";
+let ptBodyState = "idle";   /* idle | loading | ready | failed */
+let ptBodyAt = 0;
+function ptBodyCache(){
+  try {
+    const c = JSON.parse(localStorage.getItem(PT_BODY) || "null");
+    if (!c || typeof auth === "undefined" || !auth.signedIn || !auth.session.user || c.uid !== auth.session.user.id) return null;
+    /* a copy with the wrong shape is dropped, and the next answer replaces it */
+    if (!Array.isArray(c.days) || !Array.isArray(c.habits) || c.days.some(d => !d || !/^\d{4}-\d\d-\d\d$/.test(d.day)) || c.habits.some(h => !h || !h.id)){ localStorage.removeItem(PT_BODY); return null; }
+    return c;
+  } catch { return null; }
+}
+function ptBodyData(){ return demoActive() ? ptDemoBody() : ptBodyCache(); }
+
+async function ptLoadBody(){
+  if (demoActive() || typeof auth === "undefined" || !auth.signedIn || ptBodyState === "loading") return;
+  /* a redraw calls this again: wait before asking twice, above all after a failure, or the page would loop */
+  if ((ptBodyState === "ready" || ptBodyState === "failed") && Date.now() - ptBodyAt < 20000) return;
+  const uid = auth.session.user && auth.session.user.id;
+  if (!uid) return;
+  ptBodyState = "loading";
+  const before = JSON.stringify(ptBodyCache());
+  let next = null;
+  try {
+    if (!await sbEnsureFresh()) throw new Error("no session");
+    const get = async path => {
+      const { response, data } = await sbFetchJson(SB_URL + "/rest/v1/" + path, { headers:{ apikey:SB_KEY, Authorization:"Bearer " + auth.session.access_token } });
+      if (!response.ok || !Array.isArray(data)) throw new Error("HTTP " + response.status);
+      return data;
+    };
+    /* newest first, so a very long history loses its oldest days to the server's 1000 row limit, never this week */
+    const [days, habits, goal] = await Promise.all([
+      get("body_day?select=day,day_type,weight,checks&order=day.desc"),
+      get("body_habit?select=id,label,area,mode,inverted,sort,active,created_at,archived_at"),
+      get("body_goal?select=start_day,start_weight,goal_day,goal_weight")
+    ]);
+    next = { uid, days:days.reverse().map(d => ({ ...d, weight:d.weight == null ? null : +d.weight })), habits, goal:goal[0] || null };
+  } catch { next = null; }
+  /* signed out, or another account, while this was on its way: these rows are not for this screen */
+  if (!auth.signedIn || !auth.session.user || auth.session.user.id !== uid){ ptBodyState = "idle"; return; }
+  ptBodyState = next ? "ready" : "failed"; ptBodyAt = Date.now();
+  if (next) try { localStorage.setItem(PT_BODY, JSON.stringify(next)); } catch { /* full: the page still draws from what is there */ }
+  if (activeRoute === "patterns" && !demoActive() && (!next || JSON.stringify(next) !== before)) ptRedraw();
+}
+/* signed out here or in another tab, a session the server ended, or another account: the copy goes, and so does
+   anything of it still on screen */
+function ptIdentity(){
+  if (typeof auth === "undefined") return;
+  let uid = null; try { uid = (JSON.parse(localStorage.getItem(PT_BODY) || "null") || {}).uid || null; } catch { uid = "?"; }
+  if (auth.signedIn && (!uid || (auth.session.user && auth.session.user.id === uid))) return;
+  localStorage.removeItem(PT_BODY); ptBodyState = "idle"; ptWaited = false;
+  if (activeRoute === "patterns" && !demoActive()) ptRedraw();
+}
+document.addEventListener("jot-identity-state", ptIdentity);
+if (typeof window !== "undefined") window.addEventListener("storage", e => { if (e.key === AUTHKEY || e.key === null) ptIdentity(); });
+/* the very first visit has no copy yet: hold the page for a moment so the moons never change meaning under him */
+let ptWaited = false;
+const ptWaiting = () => !ptWaited && !demoActive() && typeof auth !== "undefined" && auth.signedIn && !!(auth.session.user && auth.session.user.id) && ptBodyState !== "failed" && !ptBodyCache();
+
+/* Jot Doe's Body is invented, like his jots, and the same every time */
+let ptDemoCache = null;
+function ptDemoBody(){
+  const today = ptToday();
+  if (ptDemoCache && ptDemoCache.today === today) return ptDemoCache;
+  const set = [["Stretch","Warm up",.82],["Walk","Warm up",.74],["10K Steps","Body",.6],["Water","Eating",.9],["Cook at Home","Eating",.55],["Read","Mind",.68],["Budget","Mind",.35],["Call Home","Family",.5]];
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const start = ptAdd(today, -118), days = [];
+  for (let d = start, i = 0; d <= today; d = ptAdd(d, 1), i++){
+    if (rnd() < .08) continue;
+    const mood = .75 + .35 * Math.sin(i / 11) + i / 600, checks = {};
+    set.forEach((h, k) => { checks["h:d" + k] = rnd() < h[2] * mood; });
+    const r = rnd(), dow = ptDow(d);
+    days.push({ day:d, day_type:[1, 3, 5].includes(dow) && r < .8 ? "lift" : [2, 6].includes(dow) && r < .75 ? "run" : null,
+      weight:rnd() < .55 ? Math.round((182 - i * .085 + Math.sin(i / 5) * .9 + (rnd() - .5) * 1.4) * 10) / 10 : null, checks });
+  }
+  return ptDemoCache = { today, days, goal:{ start_day:start, start_weight:182, goal_day:ptAdd(today, 40), goal_weight:168 },
+    habits:set.map((h, k) => ({ id:"d" + k, label:h[0], area:h[1], mode:"count", inverted:false, sort:k, active:true, created_at:start + "T12:00:00", archived_at:null })) };
+}
+/* the demo ends on its last jot, so its "today" is that day */
+function ptNow(){
+  if (!demoActive()) return new Date();
+  let last = ""; for (const j of load().jots) if (j.opened_at > last) last = j.opened_at;
+  return last ? new Date(last) : new Date();
+}
+const ptToday = () => ptKey(ptNow());
+
+/* ---------- everything the page draws, worked out once ---------- */
+function ptModel(){
+  const now = ptNow(), today = ptKey(now), visible = viewJots(load().jots), jots = filterPatternJots(visible, patternPeriod, now);
+  const jotsByDay = new Map();
+  for (const j of visible){ const d = vector(j).date; if (!jotsByDay.has(d)) jotsByDay.set(d, []); jotsByDay.get(d).push(j); }
+  for (const list of jotsByDay.values()) list.sort((a, b) => String(a.opened_at).localeCompare(String(b.opened_at)));
+  const held = ptBodyData(), body = held && held.days.length ? held : null, rows = new Map(body ? body.days.map(d => [d.day, d]) : []);
+  const habits = body ? ptHabits(body.habits, body.days, today) : [], scored = habits.filter(h => !h.log);
+  const bodyFirst = body ? (body.days[0].day < today ? body.days[0].day : today) : null;
+  const back = patternPeriod === "30d" ? ptAdd(today, -29) : patternPeriod === "90d" ? ptAdd(today, -89) : null;
+  const jotDays = [...jotsByDay.keys()].sort(), firstJot = jotDays[0] && jotDays[0] < today ? jotDays[0] : today;
+  const later = (a, b) => !a || a < b ? b : a;
+  return { now, today, visible, jots, jotsByDay, jotDays, body, rows, habits, scored, bodyFirst,
+    jotFrom:later(back, firstJot), bodyFrom:bodyFirst ? later(back, bodyFirst) : null,
+    first:bodyFirst && bodyFirst < firstJot ? bodyFirst : firstJot };
+}
+
+/* ---------- the pieces ---------- */
+const ptSection = (id, title, line, inner, cls) =>
+  `<section class="ptsec ${cls || ""}" data-pt="${id}" aria-labelledby="pt-${id}"><h2 id="pt-${id}">${title}</h2>${line ? `<p class="ptline">${line}</p>` : ""}${inner}</section>`;
+const ptAxis = b => `<div class="ptaxis" aria-hidden="true"><span>${b.list[0].from === b.list[b.list.length - 1].to ? "" : ptShort(b.list[0].from)}</span><span>${ptShort(b.list[b.list.length - 1].to)}</span></div>`;
+
+/* 1. EVERY DAY. The one picture that holds both halves: a moon per day, lit by the share of habits
+   kept, with a blue dot under the days he jotted. The panel is midnight in both themes. */
+function ptMoon(share, r, kind){
+  const s = r * 2 + 4;
+  return `<svg viewBox="${-r - 2} ${-r - 2} ${s} ${s}" aria-hidden="true"><circle class="${kind === "off" ? "pm-off" : "pm-dark"}" r="${kind === "off" ? r * .16 : r}"/>${kind === "off" ? "" : `<path class="pm-lit" d="${ptMoonPath(share, r)}"/>`}</svg>`;
+}
+function ptDays(m){
+  if (!ptMonth) ptMonth = m.today.slice(0, 7);
+  if (!ptPick) ptPick = m.today;
+  const first = ptMonth + "-01", y = +ptMonth.slice(0, 4), mo = +ptMonth.slice(5, 7);
+  const len = new Date(Date.UTC(y, mo, 0)).getUTCDate(), lead = ptDow(first), hasBody = m.scored.length > 0;
+  let cells = "", kept = 0, total = 0, wrote = 0;
+  for (let i = 0; i < lead; i++) cells += "<i></i>";
+  for (let n = 1; n <= len; n++){
+    const day = ptMonth + "-" + String(n).padStart(2, "0"), row = m.rows.get(day), list = m.jotsByDay.get(day) || [], future = day > m.today;
+    const logged = hasBody && ptLogged(row), sc = logged ? ptDayScore(m.scored, row, day, m.today) : null;
+    if (sc && day < m.today){ kept += sc.kept; total += sc.total; }
+    if (list.length) wrote++;
+    const share = hasBody ? (sc ? sc.share : 0) : list.length ? 1 : 0, kind = hasBody ? (logged ? "on" : "off") : list.length ? "on" : "off";
+    const say = PT_DOW[ptDow(day)] + ", " + PT_MONTH[mo - 1] + " " + n + (sc ? `, ${sc.kept} of ${sc.total} habits` : "") + (list.length ? ", " + ptN(list.length, "jot") : "") + (!sc && !list.length ? ", nothing logged" : "");
+    cells += future ? `<span class="ptday later"><b>${ptMoon(0, 18, "off")}</b><em>${n}</em></span>`
+      : `<button type="button" class="ptday${day === m.today ? " today" : ""}${day === ptPick ? " on" : ""}" data-day="${day}" aria-pressed="${day === ptPick}" aria-label="${ptEsc(say)}"><b>${ptMoon(share, 18, kind)}</b><em>${n}</em>${list.length ? '<u></u>' : ""}</button>`;
+  }
+  const line = hasBody
+    ? (total ? `${PT_MONTH[mo - 1]}: ${percentOf(kept, total)} of habits kept, ${ptN(wrote, "day")} with a jot.` : `${PT_MONTH[mo - 1]}: ${ptN(wrote, "day")} with a jot.`)
+    : `${PT_MONTH[mo - 1]}: ${ptN(wrote, "day")} with a jot.`;
+  const key = hasBody
+    ? `<span>${ptMoon(0, 8)}None</span><span>${ptMoon(.5, 8)}Half</span><span>${ptMoon(1, 8)}All Habits Kept</span><span><u></u>Jotted</span>`
+    : `<span>${ptMoon(1, 8)}A Day You Jotted</span>`;
+  return ptSection("days", "Every Day", line, `<div class="ptnight">
+    <div class="ptcal"><div class="ptcalhead"><button type="button" data-month="-1" aria-label="Previous month"${ptMonth <= m.first.slice(0, 7) ? " disabled" : ""}>${I["arrow-left"]}</button><strong aria-live="polite">${PT_MONTH[mo - 1]} ${y}</strong><button type="button" class="next" data-month="1" aria-label="Next month"${ptMonth >= m.today.slice(0, 7) ? " disabled" : ""}>${I["arrow-left"]}</button></div>
+    <div class="ptweek" aria-hidden="true">${["S","M","T","W","T","F","S"].map(d => `<span>${d}</span>`).join("")}</div>
+    <div class="ptgrid">${cells}</div><div class="ptkey">${key}</div></div>
+    <div class="ptone" aria-live="polite">${ptOne(m)}</div></div>`, "wide");
+}
+/* the day he tapped: what was kept by section, the weight, the session, and the jots themselves */
+function ptOne(m){
+  const day = ptPick, row = m.rows.get(day), list = m.jotsByDay.get(day) || [], logged = ptLogged(row);
+  const facts = [];
+  if (row && row.weight != null) facts.push(`<span><b>${row.weight.toFixed(1)}</b> lb</span>`);
+  if (logged && m.scored.length){ const s = ptDayScore(m.scored, row, day, m.today); facts.push(`<span><b>${s.kept}</b> of ${s.total} habits</span>`); }
+  if (row && row.day_type) facts.push(`<span><b>${{ run:"Run", lift:"Lift", both:"Run and Lift" }[row.day_type] || ""}</b></span>`);
+  let areas = "";
+  if (logged) for (const [id, name, slug] of PT_AREAS){
+    const mine = m.habits.filter(h => h.area === id && !h.log && day >= h.start);
+    if (!mine.length) continue;
+    const done = mine.filter(h => ptStatus(h, row, day, m.today) === "kept");
+    areas += `<li data-area="${slug}"><span>${name}</span><em>${done.length ? done.map(h => ptEsc(ptName(h))).join(", ") : day === m.today ? "None yet" : "None"}</em><i style="--p:${(done.length / mine.length * 100).toFixed(0)}%"></i></li>`;
+  }
+  const jots = list.slice(0, 3).map(j => `<button type="button" class="ptjot" data-jot="${ptEsc(j.jot_id)}"><time>${clk(new Date(j.opened_at))}</time><span>${ptEsc(j.paragraphs.map(p => p.text).join(" ").slice(0, 140))}</span></button>`).join("");
+  return `<h3>${day === m.today ? "Today" : PT_DOW[ptDow(day)]}<span>${PT_MONTH[+day.slice(5, 7) - 1]} ${+day.slice(8)}</span></h3>
+    ${facts.length ? `<div class="ptfacts">${facts.join("")}</div>` : ""}${areas ? `<ul class="ptareas">${areas}</ul>` : ""}${jots ? `<div class="ptjots">${jots}${list.length > 3 ? `<p>${ptN(list.length - 3, "more jot")} in the Library</p>` : ""}</div>` : ""}
+    ${!facts.length && !areas && !jots ? `<p class="ptnone">${day === m.today ? "Nothing yet today." : "Nothing logged this day."}</p>` : ""}`;
+}
+
+/* 2. HABITS. One card per section, in Body's order; inside it the habits run from most kept to least. */
+function ptHabitStats(h, m, buckets){
+  let kept = 0, total = 0;
+  const cells = buckets.list.map(b => {
+    let k = 0, t = 0;
+    for (let d = b.from; d <= b.to; d = ptAdd(d, 1)){ const s = ptStatus(h, m.rows.get(d), d, m.today); if (s){ t++; if (s === "kept") k++; } }
+    kept += k; total += t; return { k, t, b };
+  });
+  return { h, kept, total, rate:total ? kept / total : 0, cells };
+}
+function ptStrip(cells, unit, log){
+  return cells.map(({ k, t, b }) => ptTip(b.label + ": " + (log ? (unit === "day" ? (k ? "logged" : "not logged") : ptN(k, "day")) : !t ? (b.to === ptToday() ? "not yet" : "not tracked") : unit === "day" ? (k ? "kept" : "missed") : `${k} of ${t} kept`), "", t ? (k ? "c" : "c no") : "c none", k ? `--o:${(unit === "day" || log && !t ? 1 : .22 + .78 * k / t).toFixed(2)}` : "")).join("");
+}
+function ptRing(p, size){
+  const r = size / 2 - 4, c = 2 * Math.PI * r;
+  return `<svg class="ptring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle class="bg" cx="${size / 2}" cy="${size / 2}" r="${r}"/><circle class="fg" cx="${size / 2}" cy="${size / 2}" r="${r}" style="--len:${c.toFixed(1)};--off:${(c * (1 - p)).toFixed(1)}"${p <= 0 ? " hidden" : ""}/></svg>`;
+}
+function ptHabitsView(m){
+  const buckets = ptBuckets(m.bodyFrom, m.today), all = m.scored.map(h => ptHabitStats(h, m, buckets)).filter(s => s.total);
+  if (!all.length) return "";
+  /* only habits with a comparable run of days: a two week old one cannot be the most or the least */
+  const most = Math.max(...all.map(s => s.total)), steady = all.filter(s => s.total >= 7 && s.total >= most / 2).sort((a, b) => b.rate - a.rate), top = steady[0], low = steady[steady.length - 1];
+  const line = top && low && top !== low ? `Most kept: ${ptEsc(ptName(top.h))}, ${percentOf(top.kept, top.total)}. Least: ${ptEsc(ptName(low.h))}, ${percentOf(low.kept, low.total)}.` : "Share of the days you logged.";
+  let cards = "";
+  for (const [id, name, slug] of PT_AREAS){
+    const list = all.filter(s => s.h.area === id).sort((a, b) => b.rate - a.rate || b.total - a.total);
+    if (!list.length) continue;
+    const k = list.reduce((a, s) => a + s.kept, 0), t = list.reduce((a, s) => a + s.total, 0);
+    cards += `<div class="ptcard ptarea" data-area="${slug}"><div class="ptareahead">${ptRing(k / t, 56)}<h3>${name}</h3><strong>${percentOf(k, t)}</strong></div>${list.map(s =>
+      `<div class="pthabit"><span class="n">${ptEsc(ptName(s.h))}</span><span class="p">${percentOf(s.kept, s.total)}</span><span class="strip" role="img" aria-label="${ptEsc(`${ptName(s.h)}: kept ${s.kept} of ${s.total} logged days. ` + (buckets.unit === "day" ? "" : s.cells.filter(c => c.t).map(c => `${c.b.label}, ${c.k} of ${c.t}`).join("; ")))}">${ptStrip(s.cells, buckets.unit)}</span></div>`).join("")}${ptAxis(buckets)}</div>`;
+  }
+  const logs = m.habits.filter(h => h.log).map(h => { let n = 0;
+    const cells = buckets.list.map(b => { let k = 0, t = 0; for (let d = b.from; d <= b.to; d = ptAdd(d, 1)){ const r = m.rows.get(d); if (ptLogged(r)) t++; if (r && r.checks && r.checks["h:" + h.ids[0]] === true) k++; } n += k; return { k, t, b }; });
+    return { h, n, cells }; }).filter(x => x.n).sort((a, b) => b.n - a.n);
+  if (logs.length) cards += `<div class="ptcard ptarea" data-area="log"><div class="ptareahead"><h3>Logged Only</h3></div>${logs.map(x =>
+    `<div class="pthabit"><span class="n">${ptEsc(x.h.label)}</span><span class="p">${ptN(x.n, "day")}</span><span class="strip" role="img" aria-label="${ptEsc(`${x.h.label}: ${ptN(x.n, "day")}`)}">${ptStrip(x.cells, buckets.unit, true)}</span></div>`).join("")}${ptAxis(buckets)}</div>`;
+  const unit = { day:"Each square is a day.", week:"Each square is a week, brighter when you kept it more.", month:"Each square is a month, brighter when you kept it more.", year:"Each square is a year, brighter when you kept it more." }[buckets.unit];
+  return ptSection("habits", "Habits", line, `<div class="ptcards">${cards}</div><p class="ptfoot">${unit} An outline means not tracked yet. Percent is of the days you logged.</p>`, "wide");
+}
+
+/* 3. WEIGHT. The weigh-ins, and the straight line to his goal as a dashed guide. */
+function ptWeight(m){
+  const pts = m.body.days.filter(d => d.weight != null && d.day >= m.bodyFrom && d.day <= m.today);
+  if (pts.length < 2) return "";
+  const a = pts[0], z = pts[pts.length - 1], g = m.body.goal, diff = z.weight - a.weight, W = 560, H = 290, L = 50, R = 14, T = 14, B = 38;
+  const pace = d => +g.start_weight + (+g.goal_weight - +g.start_weight) * ptDiff(g.start_day, d) / Math.max(1, ptDiff(g.start_day, g.goal_day));
+  const clampDay = d => g && (d < g.start_day ? g.start_day : d > g.goal_day ? g.goal_day : d);
+  const gl = g && g.goal_weight != null && g.start_weight != null && g.start_day && g.goal_day && a.day <= g.goal_day && z.day >= g.start_day ? [clampDay(a.day), clampDay(z.day)] : null;
+  const vals = pts.map(p => p.weight).concat(gl ? gl.map(pace) : []), ticks = ptTicks(Math.min(...vals), Math.max(...vals)), lo = ticks[0], hi = ticks[ticks.length - 1];
+  const span = Math.max(1, ptDiff(a.day, z.day)), X = d => L + (W - L - R) * ptDiff(a.day, d) / span, Y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+  const path = pts.map((p, i) => (i ? "L" : "M") + X(p.day).toFixed(1) + " " + Y(p.weight).toFixed(1)).join("");
+  const mid = pts.length > 3 && span > 20 ? ptAdd(a.day, Math.round(span / 2)) : null;
+  const line = Math.abs(diff) < .05 ? `Even since ${ptShort(a.day)}.` : `${Math.abs(diff).toFixed(1)} lb ${diff < 0 ? "down" : "up"} since ${ptShort(a.day)}.`;
+  return ptSection("weight", "Weight", line, `<div class="ptcard ptplot" data-area="body"><div class="ptread" aria-live="polite"><b>${z.weight.toFixed(1)}</b> lb <span>${ptShort(z.day)}</span></div>
+    <svg class="ptweight" viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${ptEsc(`Weight from ${a.weight.toFixed(1)} pounds on ${ptShort(a.day)} to ${z.weight.toFixed(1)} on ${ptShort(z.day)}, ${pts.length} weigh-ins. Use the arrow keys to step through them.`)}" data-pts="${ptEsc(JSON.stringify(pts.map(p => [+X(p.day).toFixed(1), +Y(p.weight).toFixed(1), p.weight, ptShort(p.day)])))}">
+    ${ticks.map(v => `<line class="grid" x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text x="${L - 8}" y="${(Y(v) + 6).toFixed(1)}" text-anchor="end">${v}</text>`).join("")}
+    ${gl ? `<path class="pace" d="M${X(gl[0]).toFixed(1)} ${Y(pace(gl[0])).toFixed(1)}L${X(gl[1]).toFixed(1)} ${Y(pace(gl[1])).toFixed(1)}"/>` : ""}
+    <path class="line" pathLength="1" d="${path}"/>${pts.length <= 60 ? pts.map(p => `<circle class="dot" cx="${X(p.day).toFixed(1)}" cy="${Y(p.weight).toFixed(1)}" r="2.6"/>`).join("") : ""}
+    <line class="cross" y1="${T}" y2="${H - B}" x1="${X(z.day)}" x2="${X(z.day)}"/><circle class="now" cx="${X(z.day).toFixed(1)}" cy="${Y(z.weight).toFixed(1)}" r="6"/>
+    <text x="${L}" y="${H - 6}">${ptShort(a.day)}</text>${mid ? `<text x="${X(mid).toFixed(1)}" y="${H - 6}" text-anchor="middle">${ptShort(mid)}</text>` : ""}<text x="${W - R}" y="${H - 6}" text-anchor="end">${ptShort(z.day)}</text></svg>
+    ${gl ? `<p class="ptdash"><i></i>Pace to ${(+g.goal_weight).toFixed(0)} lb by ${ptShort(g.goal_day)}</p>` : ""}</div>`);
+}
+
+/* 4. MOVEMENT. Run, lift and hoops, days per week, one small chart each on the same scale. */
+function ptMove(m){
+  const b = ptBuckets(m.bodyFrom, m.today), sport = m.habits.find(h => m.body.days.some(d => d.checks && d.checks["hl:" + h.ids[0]] !== undefined));   /* the habit with a light, medium, hard mark is a sport */
+  const kinds = [["Run", r => r && (r.day_type === "run" || r.day_type === "both")], ["Lift", r => r && (r.day_type === "lift" || r.day_type === "both")]];
+  if (sport) kinds.push([sport.label, r => !!(r && r.checks && r.checks["h:" + sport.ids[0]] === true)]);
+  const data = kinds.map(([name, test]) => { const vals = b.list.map(x => { let n = 0; for (let d = x.from; d <= x.to; d = ptAdd(d, 1)) if (test(m.rows.get(d))) n++; return n; }); return { name, vals, sum:vals.reduce((p, q) => p + q, 0) }; });
+  if (!data.some(d => d.sum)) return "";
+  const max = b.unit === "day" ? 1 : b.unit === "week" ? 7 : Math.max(...data.flatMap(d => d.vals), 1);
+  const top = data.slice().sort((p, q) => q.sum - p.sum)[0];
+  const active = ptRange(m.bodyFrom, m.today).filter(d => kinds.some(k => k[1](m.rows.get(d)))).length;
+  return ptSection("move", "Movement", `${ptN(active, "active day")}. ${ptEsc(top.name)} most, on ${top.sum}.`, `<div class="ptcard ptmove" data-area="body">${data.map(d =>
+    `<div class="ptrow3"><div><h3>${ptEsc(d.name)}</h3><span>${ptN(d.sum, "day")}</span></div><div class="bars" role="img" aria-label="${ptEsc(`${d.name}: ${ptN(d.sum, "day")}. ` + d.vals.map((v, i) => v ? b.list[i].label + (b.unit === "day" ? "" : ", " + v) : "").filter(Boolean).join("; "))}">${d.vals.map((v, i) => ptTip(`${b.list[i].label}: ${b.unit === "day" ? (v ? d.name : "no " + d.name.toLowerCase()) : ptN(v, "day")}`, `<i style="--h:${(v / max * 100).toFixed(0)}%"></i>`, v ? "v" : "v zero")).join("")}</div></div>`).join("")}${ptAxis(b)}</div>${b.unit === "week" ? '<p class="ptfoot">Each bar is a week. A full bar is all 7 days.</p>' : ""}`);
+}
+
+/* 5. WHEN YOU WRITE. A 24 hour dial, midnight on top: the hours run round, so the late ones sit together. */
+function ptDial(m){
+  const n = Array(24).fill(0); for (const j of m.jots) n[vector(j).hour]++;
+  const max = Math.max(...n), best = n.indexOf(max), R0 = 62, R1 = 132, sect = [];
+  const at = (h, r) => { const g = h / 24 * 2 * Math.PI; return (Math.sin(g) * r).toFixed(1) + " " + (-Math.cos(g) * r).toFixed(1); };
+  const wedge = (h, r0, r1) => `M${at(h + .1, r0)}A${r0} ${r0} 0 0 1 ${at(h + .9, r0)}L${at(h + .9, r1)}A${r1} ${r1} 0 0 0 ${at(h + .1, r1)}Z`;
+  for (let h = 0; h < 24; h++){
+    const part = DAYPARTS.filter(p => h * 60 >= p[0]).pop(), name = showingFun() ? part[2] : part[1][0].toUpperCase() + part[1].slice(1);
+    sect.push(`<g class="ptsect${h === best ? " on" : ""}" data-hour="${h}" data-n="${n[h]}" data-name="${ptEsc(name)}"><path class="hit" d="${wedge(h, 40, 146)}"/><path class="bg" d="${wedge(h, R0, R1)}"/>${n[h] ? `<path class="fg" d="${wedge(h, R0, Math.sqrt(R0 * R0 + (R1 * R1 - R0 * R0) * n[h] / max).toFixed(1))}"/>` : ""}</g>`);
+  }
+  const line = max === 1 ? `${ptN(m.jots.length, "jot")}, spread across the day.` : `Most often at ${ptHour(best)}, ${max} of ${ptN(m.jots.length, "jot")}.`;
+  return ptSection("when", "When You Write", line, `<div class="ptcard ptdial"><svg viewBox="-160 -160 320 320" role="img" aria-label="${ptEsc("Jots by hour of the day. " + n.map((v, h) => v ? ptHour(h) + " " + v : "").filter(Boolean).join(", "))}">${sect.join("")}
+    <text x="0" y="-146" text-anchor="middle">12 AM</text><text x="0" y="156" text-anchor="middle">12 PM</text><text x="141" y="4">6</text><text x="-141" y="4" text-anchor="end">6</text>
+    <text class="big" x="0" y="2" text-anchor="middle">${ptHour(best)}</text><text class="sub" x="0" y="22" text-anchor="middle">${ptN(max, "jot")}</text></svg></div>`);
+}
+
+/* 6. WHAT YOU WRITE ABOUT. Sorted, one colour: the length is the only thing to read. A tap opens those jots. */
+function ptAbout(m){
+  const by = new Map(); for (const j of m.jots) by.set(j.category, (by.get(j.category) || 0) + 1);
+  const list = [...by].sort((a, b) => b[1] - a[1]), max = list[0][1], name = c => { const s = String(label(c)); return s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s/-])\S/g, x => x.toUpperCase()) : s; };
+  return ptSection("about", "What You Write About", list.length > 1 ? `${ptEsc(name(list[0][0]))} first, then ${ptEsc(name(list[1][0]))}.` : `All of it ${ptEsc(name(list[0][0]))}.`, `<div class="ptcard ptabout">${list.map(([c, n]) =>
+    `<button type="button" data-cat="${ptEsc(c)}" aria-label="${ptEsc(`${name(c)}, ${ptN(n, "jot")}. Open all of them in the Library.`)}"><span>${ptEsc(name(c))}</span><em>${n.toLocaleString("en-US")}</em><i><b style="--w:${(n / max * 100).toFixed(1)}%"></b></i></button>`).join("")}</div><p class="ptfoot">Tap one to open all of its jots, from any time.</p>`);
+}
+
+/* 7. JOTS AND HABITS. The two halves side by side: the same habits, on days with a jot and days without. */
+function ptTogether(m){
+  const sum = { yes:[0, 0, 0], no:[0, 0, 0] };
+  for (let d = m.bodyFrom; d < m.today; d = ptAdd(d, 1)){
+    const row = m.rows.get(d); if (!ptLogged(row)) continue;
+    const s = ptDayScore(m.scored, row, d, m.today), k = m.jotsByDay.has(d) ? sum.yes : sum.no; k[0] += s.kept; k[1] += s.total; k[2]++;
+  }
+  if (sum.yes[2] < 4 || sum.no[2] < 4) return "";
+  const a = sum.yes[0] / sum.yes[1], b = sum.no[0] / sum.no[1], gap = Math.round(a * 100) - Math.round(b * 100);
+  const line = Math.abs(gap) < 3 ? "You keep about the same share of habits either way." : `You keep ${gap > 0 ? "more" : "fewer"} habits on days you jot.`;
+  const bar = (name, v, n, cls) => `<div class="pttwo ${cls}"><div><h3>${name}</h3><span>${ptN(n, "day")}</span></div><strong>${Math.round(v * 100)}%</strong><i><b style="--w:${(v * 100).toFixed(1)}%"></b></i></div>`;
+  return ptSection("both", "Jots and Habits", line, `<div class="ptcard">${bar("Days With a Jot", a, sum.yes[2], "yes")}${bar("Days Without", b, sum.no[2], "no")}</div><p class="ptfoot">Share of habits kept. They happen together; one may not cause the other.</p>`);
+}
+
+/* 8. YOUR WRITING. Words over time, and the four numbers the old screen carried. */
+function ptWriting(m){
+  const byDay = new Map(); let total = 0;
+  for (const j of m.jots){ const w = words(j), d = vector(j).date; total += w; byDay.set(d, (byDay.get(d) || 0) + w); }
+  const b = ptBuckets(m.jotFrom, m.today), vals = b.list.map(x => 0), ends = b.list.map(x => x.to);
+  for (const [d, w] of byDay){ const i = ends.findIndex(e => d <= e); if (i >= 0) vals[i] += w; }
+  const max = Math.max(...vals, 1), best = vals.indexOf(Math.max(...vals));
+  let streak = 0, d = m.today; if (!m.jotsByDay.has(d)) d = ptAdd(d, -1);   /* today may still be blank */
+  while (m.jotsByDay.has(d)){ streak++; d = ptAdd(d, -1); }
+  /* every silence that touches this period: one that began before it, and the one still running */
+  const from = new Date(m.jotFrom + "T00:00:00"), stamps = m.visible.map(j => new Date(newestTs(j))).sort((x, y) => x - y).concat(m.now); let longest = 0;
+  for (let i = 1; i < stamps.length; i++) if (stamps[i] >= from) longest = Math.max(longest, (stamps[i] - stamps[i - 1]) / 1000);
+  const days = longest / 86400, pause = days >= 2 ? ptN(Math.floor(days), "day") : longest ? dur(Math.round(longest)) : "None";
+  const fig = (k, v) => `<div><b>${v}</b><span>${k}</span></div>`;
+  return ptSection("writing", "Your Writing", `${ptN(total, "word")}. The most in ${b.unit === "week" ? "the week of " + ptShort(b.list[best].from) : b.unit === "day" ? "one day was " + ptShort(b.list[best].from) : b.list[best].label}.`.replace("most in one day was", "fullest day was"), `<div class="ptcard ptwords"><div class="bars tall" role="img" aria-label="${ptEsc("Words written: " + ptN(total, "word") + ". " + vals.map((v, i) => v ? b.list[i].label + ", " + v : "").filter(Boolean).join("; "))}">${vals.map((v, i) => ptTip(b.list[i].label + ": " + ptN(v, "word"), `<i style="--h:${(v / max * 100).toFixed(1)}%"></i>`, v ? "v" : "v zero")).join("")}</div>${ptAxis(b)}
+    <div class="ptfigs">${fig("Days Written", byDay.size)}${fig("Words per Day Written", Math.round(total / byDay.size).toLocaleString("en-US"))}${fig("Current Streak", ptN(streak, "day"))}${fig("Longest Pause", pause)}</div></div>`);
+}
+
+/* ---------- the page ---------- */
+function ptPage(m){
+  const hasBody = m.scored.length > 0, parts = [];
+  if (m.visible.length || hasBody) parts.push(ptDays(m));
+  if (hasBody) parts.push(ptHabitsView(m));
+  if (m.body) parts.push(ptWeight(m), m.bodyFrom ? ptMove(m) : "");
+  if (m.jots.length) parts.push(ptDial(m), ptAbout(m));
+  if (hasBody) parts.push(ptTogether(m));
+  if (m.jots.length) parts.push(ptWriting(m));
+  else if (m.visible.length) parts.push(`<p class="ptnone">No jots in this period.</p>`);
+  if (!m.visible.length && !hasBody) parts.push(`<p class="ptnone">No jots yet. Your days show up here as you write.</p>`);
+  return parts.filter(Boolean).join("");
+}
+
+function renderStats(){
+  paintNav("patterns");
+  if (!ptStill){ ptPick = null; ptMonth = null; }   /* every visit opens on today; the demo has its own */
+  const m = ptModel();
+  libBody.innerHTML = "";
+  libHeading("Patterns");
+  const back = document.createElement("button");
+  back.type = "button"; back.className = "mrow ptback";
+  back.innerHTML = `<span>&#8249; All Jots</span><span class="sub">${ptN(m.visible.length, "jot")}</span>`;
+  back.onclick = () => enterRoute("library", renderLib, { returnToTimeline:true, focus:false });
+  libBody.appendChild(back);
+  if (demoActive()) libBody.appendChild(mkExitDemoRow());
+
+  const period = document.createElement("div"); period.className = "ptperiod"; period.setAttribute("role", "group"); period.setAttribute("aria-label", "Period");
+  for (const [value, text] of [["30d","30 Days"],["90d","90 Days"],["all","All Time"]]){
+    const button = document.createElement("button"); button.type = "button"; button.dataset.period = value;
+    button.textContent = text; button.className = value === patternPeriod ? "on" : "";
+    button.setAttribute("aria-pressed", String(value === patternPeriod));
+    button.onclick = () => { patternPeriod = value; ptRedraw(); };
+    period.appendChild(button);
+  }
+  libBody.appendChild(period);
+
+  const page = document.createElement("div"); page.className = "pt"; page.innerHTML = ptWaiting() ? '<p class="ptnone" role="status">Loading your days</p>' : ptPage(m);
+  libBody.appendChild(page);
+  if (ptBodyState === "failed" && !demoActive()){
+    const note = document.createElement("button"); note.type = "button"; note.className = "ptretry";
+    note.textContent = m.body ? "Body did not answer, so this is the last copy. Try Again" : "Body did not answer. Try Again";
+    note.onclick = () => { ptBodyState = "idle"; note.textContent = "Trying again"; ptLoadBody(); };
+    libBody.appendChild(note);
+  }
+  ptBind(page, m); ptReveal(page);
+  ptLoadBody();
+  if (ptWaiting()) setTimeout(() => { if (ptWaiting() && activeRoute === "patterns"){ ptWaited = true; ptRedraw(); } }, 2500);
+}
+/* a new period or fresh Body rows: same place on the page, no second entrance */
+function ptRedraw(){
+  const top = libBody.scrollTop, on = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.period : "";
+  ptStill = true; renderStats(); ptStill = false;
+  libBody.style.scrollBehavior = "auto"; libBody.scrollTop = top; libBody.style.scrollBehavior = "";
+  if (on){ const b = libBody.querySelector(`[data-period="${on}"]`); if (b && b.focus) b.focus({ preventScroll:true }); }
+}
+function ptReveal(page){
+  const list = [...page.querySelectorAll(".ptsec")];
+  if (ptStill || typeof IntersectionObserver === "undefined" || matchMedia("(prefers-reduced-motion:reduce)").matches) return list.forEach(s => s.classList.add("in"));
+  page.classList.add("anim");
+  let alive = false;
+  const seen = new IntersectionObserver(all => { alive = true; all.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); seen.unobserve(e.target); } }); }, { root:libBody, rootMargin:"0px 0px -8% 0px" });
+  list.forEach(s => seen.observe(s));
+  setTimeout(() => { if (!alive) page.classList.remove("anim"); }, 900);   /* an observer that never answers must not hide his data */
+}
+
+function ptBind(page, m){
+  /* the calendar redraws alone: the rest of the page never moves under his thumb */
+  const days = (focus, keys) => {
+    const old = page.querySelector('[data-pt="days"]'), box = document.createElement("div");
+    box.innerHTML = ptDays(m); const next = box.firstElementChild; next.classList.add("in"); old.replaceWith(next);
+    const f = keys && next.querySelector(focus); if (f && !f.disabled) f.focus({ preventScroll:true });
+  };
+  page.addEventListener("click", e => {
+    const t = e.target.closest("button"), keys = e.detail === 0; if (!t) return;   /* a keyboard press keeps its place; a tap leaves no ring */
+    if (t.dataset.day){ ptPick = t.dataset.day; days(`[data-day="${ptPick}"]`, keys); }
+    else if (t.dataset.month){
+      const d = new Date(Date.UTC(+ptMonth.slice(0, 4), +ptMonth.slice(5, 7) - 1 + +t.dataset.month, 1, 12));
+      ptMonth = d.toISOString().slice(0, 7); days(`[data-month="${t.dataset.month}"]`, keys);
+    }
+    else if (t.dataset.jot){ const j = m.visible.find(x => x.jot_id === t.dataset.jot); if (j) enterRoute("reader", () => renderJot(j), { focus:false }); }
+    else if (t.dataset.cat){
+      const cat = t.dataset.cat, all = m.visible.filter(j => j.category === cat), level = autoGroup(all);
+      libView.cat = cat; libView.part = "all"; libView.q = ""; libView.groupAuto = true; libView.group = level; libView.open.clear(); libView.more.clear();
+      /* the newest three days open, so the jots themselves are what he lands on */
+      if (level === "day"){ libView.seeded = "day"; [...new Set(all.map(j => vector(j).date))].sort().slice(-3).forEach(d => libView.open.add("day/" + d)); } else libView.seeded = null;
+      enterRoute("library", renderLib);
+    }
+  });
+
+  /* one small label for every mark: hover with a mouse, tap with a finger */
+  const tip = document.createElement("div"); tip.className = "pttip"; tip.setAttribute("aria-hidden", "true"); page.appendChild(tip);
+  const show = el => {
+    if (!el){ tip.classList.remove("on"); return; }
+    tip.textContent = el.dataset.tip; const p = page.getBoundingClientRect(), r = el.getBoundingClientRect(), half = tip.offsetWidth / 2;
+    tip.style.left = Math.max(half, Math.min(p.width - half, r.left + r.width / 2 - p.left)) + "px"; tip.style.top = r.top - p.top - 8 + "px"; tip.classList.add("on");
+  };
+  /* the whole row answers, taller than it looks: the mark nearest the finger is the one that speaks */
+  const mark = e => { const row = e.target.closest(".strip,.bars"); if (!row) return null; const r = row.getBoundingClientRect(), k = row.children; return k[Math.max(0, Math.min(k.length - 1, Math.floor((e.clientX - r.left) / r.width * k.length)))]; };
+  page.addEventListener("pointermove", e => show(mark(e)));
+  for (const end of ["pointerleave", "pointercancel"]) page.addEventListener(end, e => { if (e.pointerType === "mouse" || end === "pointercancel") show(null); });
+  page.addEventListener("click", e => show(mark(e)));
+  /* chart labels keep one size whatever the chart's own size is */
+  const fit = () => page.querySelectorAll(".ptweight,.ptdial svg").forEach(s => { const w = s.getBoundingClientRect().width; if (w) s.style.setProperty("--k", (s.viewBox.baseVal.width / w).toFixed(3)); });
+  if (typeof ResizeObserver !== "undefined"){ const ro = new ResizeObserver(fit); ro.observe(page); } fit();
+
+  const dial = page.querySelector(".ptdial svg");
+  if (dial){
+    const home = dial.querySelector(".ptsect.on"), pick = g => {
+      if (!g) g = home; if (!g) return;
+      dial.querySelectorAll(".ptsect.on").forEach(x => x.classList.remove("on")); g.classList.add("on");
+      dial.querySelector(".big").textContent = ptHour(+g.dataset.hour); dial.querySelector(".sub").textContent = ptN(+g.dataset.n, "jot");
+    };
+    dial.addEventListener("pointerover", e => { if (e.pointerType === "mouse") pick(e.target.closest(".ptsect")); });
+    dial.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") pick(null); });
+    dial.addEventListener("click", e => pick(e.target.closest(".ptsect")));
+  }
+
+  const plot = page.querySelector(".ptweight");
+  if (plot && plot.dataset.pts){
+    const pts = JSON.parse(plot.dataset.pts), read = plot.parentNode.querySelector(".ptread"), now = plot.querySelector(".now"), cross = plot.querySelector(".cross"); let at = pts.length - 1;
+    const put = (i, live) => { at = Math.max(0, Math.min(pts.length - 1, i)); const p = pts[at];
+      now.setAttribute("cx", p[0]); now.setAttribute("cy", p[1]); cross.setAttribute("x1", p[0]); cross.setAttribute("x2", p[0]); cross.classList.toggle("on", live);
+      read.innerHTML = `<b>${p[2].toFixed(1)}</b> lb <span>${p[3]}</span>`; };
+    const near = e => { const r = plot.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 560; let b = 0; pts.forEach((p, i) => { if (Math.abs(p[0] - x) < Math.abs(pts[b][0] - x)) b = i; }); put(b, true); };
+    plot.addEventListener("pointermove", near); plot.addEventListener("pointerdown", near);
+    for (const end of ["pointerleave", "pointercancel", "blur"]) plot.addEventListener(end, () => put(pts.length - 1, false));
+    plot.addEventListener("keydown", e => { const s = { ArrowLeft:-1, ArrowRight:1 }[e.key]; if (s){ e.preventDefault(); put(at + s, true); } });
+  }
+}
+
 /* ★★★ S4 — IMPORT. There was an export and no way back in, which is what made
    every other storage failure PERMANENT rather than annoying. It is also the
    only way to merge the three separate stores he already has: file://,
