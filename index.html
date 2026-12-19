@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="v113">
+<html lang="en" data-build="v114">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -19,19 +19,23 @@
      no home-screen icon, no standalone launch. Half a feature that reads as
      a whole one on the commit log. The theme-color above was also still the
      pre-notepad grey (#FBFAF7) rather than the paper cream. -->
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- v114: every icon has a new file name. Chrome reuses the icon it saved for an
+     address for 7 days, whatever the file now holds. Change an icon picture =
+     change its file name, here, in manifest.json and in sw.js. -->
+<link rel="manifest" href="manifest.json?v=114">
+<link rel="icon" type="image/png" sizes="192x192" href="jot-night-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="jot-night-512.png">
+<link rel="apple-touch-icon" href="jot-night-touch.png">
 <!-- v111: the link preview card (Messages, Slack, mail). Absolute URLs, because a preview fetcher reads only this page -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jot">
 <meta property="og:description" content="Capture a thought the second it lands. Everything else is derived.">
 <meta property="og:url" content="https://midnightjot.com/">
-<meta property="og:image" content="https://midnightjot.com/og.png">
+<meta property="og:image" content="https://midnightjot.com/jot-night-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://midnightjot.com/jot-night-card.png">
 <title>Jot</title>
 <script>
 /* IOS_KB_PURE_START */
