@@ -12,8 +12,8 @@
 /* ⚠ v2: the manifest was missing from v1's shell list because the manifest
    itself was missing. An installed app that cannot fetch its own manifest
    offline is the same half-feature one layer down. */
-const CACHE = "jot-shell-v118";
-const SHELL = ["./", "./index.html", "./manifest.json?v=118",
+const CACHE = "jot-shell-v119";
+const SHELL = ["./", "./index.html", "./manifest.json?v=119",
                "./jot-caps-192.png", "./jot-caps-512.png", "./jot-caps-maskable-512.png", "./jot-caps-touch.png"];
 
 self.addEventListener("install", e => {
