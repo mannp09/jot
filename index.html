@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="v115">
+<html lang="en" data-build="v116">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -22,7 +22,7 @@
 <!-- v114: every icon has a new file name. Chrome reuses the icon it saved for an
      address for 7 days, whatever the file now holds. Change an icon picture =
      change its file name, here, in manifest.json and in sw.js. -->
-<link rel="manifest" href="manifest.json?v=115">
+<link rel="manifest" href="manifest.json?v=116">
 <link rel="icon" type="image/png" sizes="192x192" href="jot-night-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="jot-night-512.png">
 <link rel="apple-touch-icon" href="jot-night-touch.png">
@@ -4350,7 +4350,7 @@ function renderLib(){
     const profile = createLibrarySection("Profile", "FICTIONAL, READ ONLY", "profile");
     profile.details.classList.add("profile-row");
     const card = document.createElement("div"); card.className = "demo-profile";
-    card.innerHTML = '<b>Jot Doe</b><span>Born Jan 1, 2001. Grew up in New Jersey</span><span>5 years: Aug 5, 2021 to Aug 4, 2026</span>';
+    card.innerHTML = '<b>Jot Doe</b><span>Born Jan 1, 2001. Grew up in New Jersey</span><span>5 years: ' + ptShort(load().range.start) + ", " + load().range.start.slice(0, 4) + ' to today</span>';
     const note = document.createElement("div"); note.className = "demo-note";
     note.textContent = "Fictional demo. Search, filters, reading, and Patterns work; writing and data changes are off.";
     profile.panel.append(card, note, mkExitDemoRow());
@@ -5174,31 +5174,41 @@ if (typeof window !== "undefined") window.addEventListener("storage", e => { if 
 let ptWaited = false;
 const ptWaiting = () => !ptWaited && !demoActive() && typeof auth !== "undefined" && auth.signedIn && !!(auth.session.user && auth.session.user.id) && ptBodyState !== "failed" && !ptBodyCache();
 
-/* Jot Doe's Body is invented, like his jots, and the same every time */
+/* Jot Doe's Body is invented, like his jots, and the same every time. Where a jot
+   says he ran, lifted, cooked or called home, that day's marks agree with it. */
 let ptDemoCache = null;
 function ptDemoBody(){
-  const today = ptToday();
-  if (ptDemoCache && ptDemoCache.today === today) return ptDemoCache;
-  const set = [["Stretch","Warm up",.82],["Walk","Warm up",.74],["10K Steps","Body",.6],["Water","Eating",.9],["Cook at Home","Eating",.55],["Read","Mind",.68],["Budget","Mind",.35],["Call Home","Family",.5]];
+  const now = ptNow(), today = ptKey(now);
+  const hour = now.getHours();
+  if (ptDemoCache && ptDemoCache.today === today && ptDemoCache.hour === hour && ptDemoCache.store === DEMO_STORE) return ptDemoCache;
+  const set = [["Stretch","Warm up",.82],["Walk","Warm up",.74],["10K Steps","Body",.6],["Basketball","Body",.22],["Water","Eating",.9],["Cook at Home","Eating",.6],["Read","Mind",.68],["Budget","Mind",.35],["Call Home","Family",.5]];
+  const says = [[/stretch/i],[/walk/i],[/thousand steps/],[/basketball/i],[],[/^(Cooked|Tried Mom|Sheet pan|Roasted|Tofu|Rice, beans|Breakfast for dinner|Grilled cheese)/, /^(Ordered|(Two|Three) slices|Half a pie)|^(Late sandwich|Cereal|Toast and peanut butter) for dinner/],[/read a (page|chapter|whole)|finished the book/i],[/budget|money talk/i],[/called Mom\b|called home|my parents' place|^Mom and Dad on speaker|^Nina called|^Dad fixed/]];
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const start = ptAdd(today, -118), days = [];
-  for (let d = start, i = 0; d <= today; d = ptAdd(d, 1), i++){
-    if (rnd() < .08) continue;
-    const mood = .75 + .35 * Math.sin(i / 11) + i / 600, checks = {};
-    set.forEach((h, k) => { checks["h:d" + k] = rnd() < h[2] * mood; });
-    const r = rnd(), dow = ptDow(d);
-    days.push({ day:d, day_type:[1, 3, 5].includes(dow) && r < .8 ? "lift" : [2, 6].includes(dow) && r < .75 ? "run" : null,
-      weight:rnd() < .55 ? Math.round((182 - i * .085 + Math.sin(i / 5) * .9 + (rnd() - .5) * 1.4) * 10) / 10 : null, checks });
+  const start = ptAdd(today, -118), days = [], texts = new Map();
+  for (const j of load().jots){
+    const d = vector(j).date;
+    if (d >= start){ if (!texts.has(d)) texts.set(d, []); texts.get(d).push([j.category, j.paragraphs[0].text]); }
   }
-  return ptDemoCache = { today, days, goal:{ start_day:start, start_weight:182, goal_day:ptAdd(today, 40), goal_weight:168 },
+  for (let d = start, i = 0; d <= today; d = ptAdd(d, 1), i++){
+    const said = texts.get(d) || [], skip = rnd() < .08;
+    if (skip && !said.length && d < ptAdd(today, -14)) continue;
+    const g = rnd(), good = g < .18 ? .4 : g > .72 ? 1.75 : 1.05;   /* bad days, plain days, great days */
+    const mood = (.8 + .2 * Math.sin(i / 11) + i / 600) * good * (d === today ? Math.min(1, hour / 22) : 1), checks = {};
+    set.forEach((h, k) => {
+      const luck = rnd() < h[2] * mood && !(d === today && hour < 18 && /Steps|Cook|Read/.test(h[0])), hit = re => !!re && said.some(([, t]) => re.test(t));
+      checks["h:d" + k] = hit(says[k][0]) || (luck && !hit(says[k][1]));
+      if (h[0] === "Basketball" && checks["h:d" + k]) checks["hl:d" + k] = "gyr"[Math.floor(rnd() * 3)];
+    });
+    const r = rnd(), dow = ptDow(d), body = said.filter(x => x[0] === "body").map(x => x[1]).join(" ");
+    const ran = /\bRan (one|two|three|four|five|six)|four miles ran/.test(body), lifted = /\bLifted|after lifting/.test(body);
+    const usual = d === today || /Rest day/.test(body) ? null : [1, 3, 5].includes(dow) && r < .8 ? "lift" : [2, 6].includes(dow) && r < .75 ? "run" : null;
+    days.push({ day:d, day_type:ran && lifted ? "both" : ran ? "run" : lifted ? "lift" : usual,
+      weight:rnd() < .55 && !(d === today && hour < 7) ? Math.round((182 - i * .085 + Math.sin(i / 5) * .9 + (rnd() - .5) * 1.4) * 10) / 10 : null, checks });
+  }
+  return ptDemoCache = { today, hour, store:DEMO_STORE, days, goal:{ start_day:start, start_weight:182, goal_day:ptAdd(today, 40), goal_weight:168 },
     habits:set.map((h, k) => ({ id:"d" + k, label:h[0], area:h[1], mode:"count", inverted:false, sort:k, active:true, created_at:start + "T12:00:00", archived_at:null })) };
 }
-/* the demo ends on its last jot, so its "today" is that day */
-function ptNow(){
-  if (!demoActive()) return new Date();
-  let last = ""; for (const j of load().jots) if (j.opened_at > last) last = j.opened_at;
-  return last ? new Date(last) : new Date();
-}
+const ptNow = () => new Date();
 const ptToday = () => ptKey(ptNow());
 
 /* ---------- everything the page draws, worked out once ---------- */
@@ -5427,7 +5437,7 @@ function ptPage(m){
 
 function renderStats(){
   paintNav("patterns");
-  if (!ptStill){ ptPick = null; ptMonth = null; }   /* every visit opens on today; the demo has its own */
+  if (!ptStill){ ptPick = null; ptMonth = null; }   /* every visit opens on today */
   const m = ptModel();
   libBody.innerHTML = "";
   libHeading("Patterns");
@@ -6371,16 +6381,36 @@ function freezeDemo(value){
   return value;
 }
 
+/* The file's own dates stand still, so the record slides forward by whole weeks
+   (weekdays stay weekdays) until it covers today, and anything later than now is
+   left out. Clock times are read as the visitor's own. */
+function demoToToday(payload, now=new Date()){
+  const [y, m, d] = payload.range.end.split("-").map(Number);
+  const shift = 7 * Math.ceil((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, m - 1, d)) / 6048e5);
+  const move = text => {
+    const [Y, M, D, h = 12, mi = 0, s = 0] = text.slice(0, 19).split(/[-T:]/).map(Number);
+    return new Date(Y, M - 1, D + shift, h, mi, s);
+  };
+  const jots = [];
+  for (const jot of payload.jots){
+    const at = move(jot.opened_at);
+    if (at > now) continue;
+    const when = iso(at);
+    jots.push({ ...jot, opened_at:when, closed_at:when, paragraphs:jot.paragraphs.map(p => ({ ...p, ts:when })) });
+  }
+  return { ...payload, jots, range:{ start:iso(move(payload.range.start)).slice(0, 10), end:iso(now).slice(0, 10) } };
+}
+
 async function startDemo(){
   if (demoActive()){ enterRoute("library", renderLib); return { ok:"Demo open." }; }
   const realBytes = localStorage.getItem(KEY);
   try {
-    const response = await fetch("./demo/john-doe.json", { cache:"force-cache" });
+    const response = await fetch("./demo/john-doe.json?v=3", { cache:"force-cache" });
     if (!response.ok) throw new Error("Demo file is unavailable.");
     const payload = await response.json();
     if (!validDemoPayload(payload)) throw new Error("Demo file did not pass its source and shape checks.");
     if (localStorage.getItem(KEY) !== realBytes) throw new Error("Your local store changed while the demo loaded. Nothing was replaced.");
-    DEMO_STORE = freezeDemo(payload);
+    DEMO_STORE = freezeDemo(demoToToday(payload));
     promptEditMode = false; promptAddMode = false; pendingHidePrompt = null;
     resetLibraryView(); paintDemoRow();
     enterRoute("library", renderLib);
