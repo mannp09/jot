@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="v121">
+<html lang="en" data-build="v122">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -22,21 +22,21 @@
 <!-- v114: every icon has a new file name. Chrome reuses the icon it saved for an
      address for 7 days, whatever the file now holds. Change an icon picture =
      change its file name, here, in manifest.json and in sw.js. -->
-<link rel="manifest" href="manifest.json?v=121">
-<link rel="icon" type="image/png" sizes="32x32" href="jot-face-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="jot-face-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="jot-face-512.png">
-<link rel="apple-touch-icon" href="jot-face-touch.png">
+<link rel="manifest" href="manifest.json?v=122">
+<link rel="icon" type="image/png" sizes="32x32" href="jot-line-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="jot-line-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="jot-line-512.png">
+<link rel="apple-touch-icon" href="jot-line-touch.png">
 <!-- v111: the link preview card (Messages, Slack, mail). Absolute URLs, because a preview fetcher reads only this page -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jot">
 <meta property="og:description" content="Capture a thought the second it lands. Everything else is derived.">
 <meta property="og:url" content="https://midnightjot.com/">
-<meta property="og:image" content="https://midnightjot.com/jot-face-link.png">
+<meta property="og:image" content="https://midnightjot.com/jot-line-link.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://midnightjot.com/jot-face-link.png">
+<meta name="twitter:image" content="https://midnightjot.com/jot-line-link.png">
 <title>Jot</title>
 <script>
 /* IOS_KB_PURE_START */
@@ -1979,8 +1979,8 @@ header,#libtop{min-height:52px}
    from the 12/20 sheet. Made by references/2026-12-20-icons/icons.py. */
 .brand .bt{display:block;width:48px;height:40px;margin:0;letter-spacing:0;font-size:0;line-height:0;
   background-color:currentColor;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='181 155 429 309'%3E%3Cg fill='none' stroke='black' stroke-linejoin='round'%3E%3Cpath d='M226 374C206 348 195 319 195 285C195 220 240 170 297 170C353 170 397 220 397 284C397 322 379 346 353 346C327 346 310 322 310 284C310 221 356 170 415 170C475 170 522 222 522 291C522 345 496 380 463 380C438 380 424 360 424 332C424 288 472 231 542 198' stroke-width='27' stroke-linecap='round'/%3E%3Ccircle cx='589' cy='176' r='20' fill='black' stroke='none'/%3E%3Ccircle cx='349' cy='321' r='22' fill='black' stroke='none'/%3E%3Ccircle cx='459' cy='355' r='22' fill='black' stroke='none'/%3E%3Cpath d='M346 420C370 448 428 452 456 430' stroke-width='22' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") left center/contain no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='181 155 429 309'%3E%3Cg fill='none' stroke='black' stroke-linejoin='round'%3E%3Cpath d='M226 374C206 348 195 319 195 285C195 220 240 170 297 170C353 170 397 220 397 284C397 322 379 346 353 346C327 346 310 322 310 284C310 221 356 170 415 170C475 170 522 222 522 291C522 345 496 380 463 380C438 380 424 360 424 332C424 288 472 231 542 198' stroke-width='27' stroke-linecap='round'/%3E%3Ccircle cx='589' cy='176' r='20' fill='black' stroke='none'/%3E%3Ccircle cx='349' cy='321' r='22' fill='black' stroke='none'/%3E%3Ccircle cx='459' cy='355' r='22' fill='black' stroke='none'/%3E%3Cpath d='M346 420C370 448 428 452 456 430' stroke-width='22' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") left center/contain no-repeat}
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='181 155 429 309'%3E%3Cg fill='none' stroke='black' stroke-linejoin='round'%3E%3Cpath d='M226 374C206.4 348.7 194.8 318.1 194.8 285.2C194.9 220.3 240.8 169.7 296.5 169.8C352.6 169.9 397.4 221.7 397.7 282.6C397.8 323.6 377.3 345.8 353.1 345.7C329 345.6 308.7 323.4 309.3 282.9C310.1 222.4 356.2 169.8 415.3 169.8C474.7 169.7 521.6 222.4 522.3 291C522.9 344.6 495 380.7 463 380C440.2 379.4 422.5 360.1 423.3 332.1C424.6 287.8 471.8 231.2 542 198' stroke-width='27' stroke-linecap='round'/%3E%3Ccircle cx='589' cy='176' r='20' fill='black' stroke='none'/%3E%3Ccircle cx='353.3' cy='320.7' r='20' fill='black' stroke='none'/%3E%3Ccircle cx='466.4' cy='355' r='20' fill='black' stroke='none'/%3E%3Cpath d='M346 420A76 76 0 0 0 456 428' stroke-width='22' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") left center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='181 155 429 309'%3E%3Cg fill='none' stroke='black' stroke-linejoin='round'%3E%3Cpath d='M226 374C206.4 348.7 194.8 318.1 194.8 285.2C194.9 220.3 240.8 169.7 296.5 169.8C352.6 169.9 397.4 221.7 397.7 282.6C397.8 323.6 377.3 345.8 353.1 345.7C329 345.6 308.7 323.4 309.3 282.9C310.1 222.4 356.2 169.8 415.3 169.8C474.7 169.7 521.6 222.4 522.3 291C522.9 344.6 495 380.7 463 380C440.2 379.4 422.5 360.1 423.3 332.1C424.6 287.8 471.8 231.2 542 198' stroke-width='27' stroke-linecap='round'/%3E%3Ccircle cx='589' cy='176' r='20' fill='black' stroke='none'/%3E%3Ccircle cx='353.3' cy='320.7' r='20' fill='black' stroke='none'/%3E%3Ccircle cx='466.4' cy='355' r='20' fill='black' stroke='none'/%3E%3Cpath d='M346 420A76 76 0 0 0 456 428' stroke-width='22' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") left center/contain no-repeat}
 .brand .bsub{display:none}
 
 /* SWIPE FOR THE MENU and PULL THE PLUS, v121 (12/20). The code is in library.js and prompts.js. */

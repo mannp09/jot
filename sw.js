@@ -12,9 +12,9 @@
 /* ⚠ v2: the manifest was missing from v1's shell list because the manifest
    itself was missing. An installed app that cannot fetch its own manifest
    offline is the same half-feature one layer down. */
-const CACHE = "jot-shell-v121";
-const SHELL = ["./", "./index.html", "./manifest.json?v=121",
-               "./jot-face-192.png", "./jot-face-512.png", "./jot-face-maskable-512.png", "./jot-face-touch.png"];
+const CACHE = "jot-shell-v122";
+const SHELL = ["./", "./index.html", "./manifest.json?v=122",
+               "./jot-line-192.png", "./jot-line-512.png", "./jot-line-maskable-512.png", "./jot-line-touch.png"];
 
 self.addEventListener("install", e => {
   /* take over immediately rather than waiting for every tab to close - a
