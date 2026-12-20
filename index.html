@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="v120">
+<html lang="en" data-build="v121">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -22,7 +22,7 @@
 <!-- v114: every icon has a new file name. Chrome reuses the icon it saved for an
      address for 7 days, whatever the file now holds. Change an icon picture =
      change its file name, here, in manifest.json and in sw.js. -->
-<link rel="manifest" href="manifest.json?v=120">
+<link rel="manifest" href="manifest.json?v=121">
 <link rel="icon" type="image/png" sizes="32x32" href="jot-face-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="jot-face-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="jot-face-512.png">
@@ -1927,7 +1927,8 @@ header,#libtop{min-height:52px}
   .fab{right:var(--edge)}
   .padbar{max-width:none}
   .gate{padding-inline:var(--edge)}
-  body.dopen .padbar{left:300px}
+  body.dopen .padbar{left:0}   /* #app, already moved over by the menu, is what it is placed in (v121: was 300px, so it sat 150 px too far right) */
+  @media (prefers-reduced-motion:reduce){ body.dopen .padbar{left:300px} }   /* without #app's entrance animation it is placed in the window instead */
 }
 
 /* KEYBOARD ROOM (12/6). His words: "when I have keyboard I can only see 3 to 4
@@ -1981,6 +1982,33 @@ header,#libtop{min-height:52px}
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='181 155 429 309'%3E%3Cg fill='none' stroke='black' stroke-linejoin='round'%3E%3Cpath d='M226 374C206 348 195 319 195 285C195 220 240 170 297 170C353 170 397 220 397 284C397 322 379 346 353 346C327 346 310 322 310 284C310 221 356 170 415 170C475 170 522 222 522 291C522 345 496 380 463 380C438 380 424 360 424 332C424 288 472 231 542 198' stroke-width='27' stroke-linecap='round'/%3E%3Ccircle cx='589' cy='176' r='20' fill='black' stroke='none'/%3E%3Ccircle cx='349' cy='321' r='22' fill='black' stroke='none'/%3E%3Ccircle cx='459' cy='355' r='22' fill='black' stroke='none'/%3E%3Cpath d='M346 420C370 448 428 452 456 430' stroke-width='22' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") left center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='181 155 429 309'%3E%3Cg fill='none' stroke='black' stroke-linejoin='round'%3E%3Cpath d='M226 374C206 348 195 319 195 285C195 220 240 170 297 170C353 170 397 220 397 284C397 322 379 346 353 346C327 346 310 322 310 284C310 221 356 170 415 170C475 170 522 222 522 291C522 345 496 380 463 380C438 380 424 360 424 332C424 288 472 231 542 198' stroke-width='27' stroke-linecap='round'/%3E%3Ccircle cx='589' cy='176' r='20' fill='black' stroke='none'/%3E%3Ccircle cx='349' cy='321' r='22' fill='black' stroke='none'/%3E%3Ccircle cx='459' cy='355' r='22' fill='black' stroke='none'/%3E%3Cpath d='M346 420C370 448 428 452 456 430' stroke-width='22' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") left center/contain no-repeat}
 .brand .bsub{display:none}
+
+/* SWIPE FOR THE MENU and PULL THE PLUS, v121 (12/20). The code is in library.js and prompts.js. */
+#drawer.dragging,#scrim.dragging{transition:none}
+#drawer.dragging{box-shadow:var(--atelier-shadow-up,0 10px 40px rgb(0 0 0 / .25))}
+#deck .task .box{touch-action:pan-y pinch-zoom}   /* up and down still scrolls the questions; sideways is the pull */
+#deck .task.pulling .box{transition:none;z-index:2;cursor:grabbing}
+#deck .task.settling .box{transition:transform .3s var(--ease-out-4)}
+#deck .task .seed{transition:opacity .18s}
+#deck .task.pulling .seed{opacity:.3}
+#deck .task.armed .box::before{background:var(--press)!important}
+#deck .task.armed .box .pm{color:#fff!important}
+.pluslens{position:fixed;z-index:380;width:max-content;padding:12px 18px;border-radius:18px;pointer-events:none;
+  background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--hair),0 12px 32px rgb(0 0 0 / .28);
+  font-size:28px;line-height:1.18;font-weight:600;letter-spacing:-.02em;text-wrap:balance;
+  opacity:min(1,calc(var(--p,0) * 4));transform:scale(calc(.6 + .4 * var(--p,0)));transform-origin:0 100%;
+  transition:background-color .16s,color .16s}
+.pluslens.armed{background:var(--press);color:#fff}
+.pluslens.gone{opacity:0;transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){ .pluslens{transform:none} #deck .task.settling .box,.pluslens.gone{transition:none} }
+
+/* MEDIUM ON DESKTOP, v121 (12/20). The window and the paper still fill the screen; the content sits in a centred 960 px column, the width
+   Body uses, so a short question and the date across from it stay in one glance. 100vw, not 100%: --edge is also used inside boxes of other widths. */
+@media (min-width:760px){
+  :root{--edge:max(clamp(24px,4.5vw,88px),calc((100vw - 960px) / 2),env(safe-area-inset-left),env(safe-area-inset-right))}
+  body.dopen #app,body.dopen #lib,body.dopen .padbar{--edge:max(40px,calc((100vw - 1260px) / 2))}   /* 300 px of it is the menu */
+  #libbody{width:auto;margin-inline:calc(-1 * var(--edge));padding-inline:var(--edge)}   /* the wheel works over the empty sides too */
+}
 
 /* PATTERNS, v115 (12/19). One picture per section, one sentence above it, room between them: the
    pacing of his own site. Cards are quiet; the boldness is in one place, the midnight calendar.
@@ -3122,6 +3150,7 @@ function renderHome(){
     /* tick, then expand. the tick is the only confirmation a touch gets
        before the screen changes, and it rides the transition out. */
     box.addEventListener("click", () => { row.classList.add("on"); openPad(cat, row); });
+    bindPlusPull(row, box, prompt, () => { row.classList.add("on"); openPad(cat, row, true); });
     row.addEventListener("click", event => {
       if (event.target.closest("button,input")) return;
       row.classList.add("on"); openPad(cat, row);
@@ -3197,6 +3226,81 @@ function renderHome(){
     home.appendChild(fab);
   }
   if (typeof refreshHomeMotion === "function") refreshHomeMotion(deck);
+}
+
+/* PULL THE PLUS, v121 (12/20). The plus still opens its question with a tap. It
+   can also be pulled to the right: it follows the finger, the question grows in
+   a card above the row, and past halfway the card turns blue, so letting go
+   opens the pad. Let go sooner and the plus slides back. Mouse and finger both
+   work. The card sits above the row because the finger covers the row itself. */
+/* PLUS_PULL_PURE_START */
+/* half the row, but never more than 200 px: on a desktop half a row is a long haul */
+const plusPullGoal = rowWidth => Math.min(200, Math.max(60, rowWidth / 2));
+/* a quick flick counts once it is a quarter of the row */
+const plusPullOpens = (dx, goal, speed) => dx >= goal || (dx >= goal / 2 && speed > .6);
+/* PLUS_PULL_PURE_END */
+function bindPlusPull(row, box, prompt, open){
+  let d = null, ended = -1e4;
+  /* the click some browsers send after a pull must not open the pad as well */
+  row.addEventListener("click", e => {
+    if (performance.now() - ended < 400){ e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  const move = e => {
+    if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (!d.lens){
+      if (Math.hypot(dx, dy) < 8) return;
+      if (dx <= Math.abs(dy)){ stop(); return; }
+      const r = row.getBoundingClientRect();
+      d.goal = plusPullGoal(r.width);
+      d.far = r.width - box.offsetWidth - 12;
+      d.lens = document.createElement("div");
+      d.lens.className = "pluslens"; d.lens.setAttribute("aria-hidden", "true");
+      d.lens.textContent = prompt;
+      d.lens.style.left = (r.left + 8) + "px"; d.lens.style.maxWidth = (r.width - 16) + "px";
+      document.body.appendChild(d.lens);
+      /* a question on 2 lines: the card hugs the words, not the width they broke at */
+      const words = document.createRange(); words.selectNodeContents(d.lens);
+      d.lens.style.transform = "none";
+      d.lens.style.width = (Math.ceil(words.getBoundingClientRect().width) + 37) + "px";
+      d.lens.style.transform = "";
+      const above = r.top - d.lens.offsetHeight - 6;
+      d.lens.style.top = (above >= 8 ? above : r.bottom + 6) + "px";
+      row.classList.remove("settling"); row.classList.add("pulling");
+    }
+    d.dx = Math.min(d.far, Math.max(0, dx));
+    d.trail.push([e.timeStamp, e.clientX]);
+    while (d.trail.length > 2 && e.timeStamp - d.trail[0][0] > 100) d.trail.shift();
+    const p = Math.min(1, d.dx / d.goal);
+    box.style.transform = "translateX(" + d.dx + "px)";
+    d.lens.style.setProperty("--p", p.toFixed(3));
+    d.lens.classList.toggle("armed", p >= 1); row.classList.toggle("armed", p >= 1);
+  };
+  const stop = e => {
+    if (!d || (e && e.pointerId !== undefined && e.pointerId !== d.id)) return;
+    const was = d; d = null;
+    for (const n of ["pointermove", "pointerup", "pointercancel"]) window.removeEventListener(n, n === "pointermove" ? move : stop);
+    window.removeEventListener("blur", stop);
+    if (!was.lens) return;
+    ended = performance.now();
+    const a = was.trail[0], b = was.trail[was.trail.length - 1];
+    const speed = b[0] > a[0] && e && e.timeStamp - b[0] < 80 ? (b[1] - a[1]) / (b[0] - a[0]) : 0;
+    const go = !!e && e.type === "pointerup" && row.isConnected && plusPullOpens(was.dx, was.goal, speed);
+    was.lens.classList.add("gone"); setTimeout(() => was.lens.remove(), 220);
+    row.classList.remove("pulling", "armed"); row.classList.add("settling");
+    box.style.transform = "";
+    setTimeout(() => row.classList.remove("settling"), 320);
+    /* in the same event as the lift, so a phone lets the pad raise its keyboard */
+    if (go) open();
+  };
+  box.addEventListener("pointerdown", e => {
+    if (!e.isPrimary || e.button > 0) return;
+    stop(); ended = -1e4;
+    d = { id:e.pointerId, x:e.clientX, y:e.clientY, dx:0, trail:[[e.timeStamp, e.clientX]] };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", stop); window.addEventListener("pointercancel", stop);
+    window.addEventListener("blur", stop);
+  });
 }
 
 /* run a DOM change inside a view transition, or plainly if the browser cannot
@@ -3988,12 +4092,15 @@ function paintDemoRow(){
   document.dispatchEvent(new Event("jot-identity-state"));
 }
 let drawerOpener = null;
-function openDrawer(){
-  drawerOpener = document.activeElement;
+function paintDrawer(){
   const who = $("#dWho"), acct = $("#dAcctSub");
   who.textContent = auth.signedIn ? (auth.email || "Signed in") : "Not signed in";
   acct.textContent = auth.signedIn ? "Email and sync" : "Sign in and sync";
   paintDemoRow(); paintNav();
+}
+function openDrawer(){
+  drawerOpener = document.activeElement;
+  paintDrawer();
   scrim.hidden = false; drawer.hidden = false; drawer.inert = false;
   /* ⚠ synchronous, with a forced reflow for the transition - the old
      requestAnimationFrame version simply never fired in a backgrounded tab,
@@ -4014,9 +4121,17 @@ function closeDrawer(){
   drawer.inert = true;
   showView(activeRoute);
   setTimeout(() => {
-    if (!scrim.classList.contains("on")){ scrim.hidden = true; drawer.hidden = true; }
+    if (!scrim.classList.contains("on") && !drawer.classList.contains("dragging")){ scrim.hidden = true; drawer.hidden = true; }
   }, 240);
-  if (drawerOpener && typeof drawerOpener.focus === "function") drawerOpener.focus({ preventScroll:true });
+  /* never hand focus back to a place he was typing (v121): WebKit forgets the caret
+     while the menu is open and puts it at the start of the first line, so the next
+     words would land inside an earlier jot. The page's burger takes it instead. */
+  let back = drawerOpener;
+  if (back && back.closest?.('#lines,input,textarea,[contenteditable="true"]')){
+    back.blur();
+    back = $(lib.classList.contains("on") ? "#libMenu" : "#menu");
+  }
+  if (back && typeof back.focus === "function") back.focus({ preventScroll:true });
 }
 /* the burger is a TOGGLE - on desktop the drawer docks and stays */
 function toggleDrawer(){
@@ -4034,6 +4149,102 @@ function goWrite(){
   paintDemoRow(); paintNav("write");
 }
 scrim.addEventListener("click", closeDrawer);
+
+/* SWIPE FOR THE MENU, v121 (12/20). Phones only, where the menu is modal: a
+   sideways swipe anywhere on the page pulls the menu out under the finger, and
+   a swipe back on the menu or the dimmed page puts it away. It starts anywhere,
+   not just at the edge, because Safari keeps the first few pixels of the edge
+   for its own Back.
+   The first 8 px decide: mostly sideways is ours, anything else is left to the
+   scroll. A swipe that starts on something that already uses sideways movement
+   (a row's plus, a chart, a chip row, a slider) is never taken. */
+/* SWIPE_PURE_START */
+const SWIPE_SLOP = 8;
+function swipeIntent(dx, dy){
+  if (Math.hypot(dx, dy) < SWIPE_SLOP) return "wait";
+  return Math.abs(dx) > Math.abs(dy) * 1.3 ? (dx > 0 ? "right" : "left") : "scroll";
+}
+/* shown is 0 (away) to 1 (fully out); speed is px per ms, right is positive */
+function swipeSettlesOpen(shown, speed){
+  if (speed > .35) return true;
+  if (speed < -.35) return false;
+  return shown >= .5;
+}
+/* SWIPE_PURE_END */
+function swipeTaken(target){
+  if (!(target instanceof Element)) return true;
+  if (target.closest('.box,.manage-task,.promptform,.gate,dialog,[role="dialog"]:not(#drawer),svg[role],.strip,.bars,.ptweight,.ptdial,input[type="range"],input[type="date"],select,textarea')) return true;
+  for (let n = target; n && n !== document.body; n = n.parentElement)
+    if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true;
+  return false;
+}
+(function(){
+  let s = null;
+  const width = () => drawer.offsetWidth || 300;
+  const place = shown => {
+    drawer.style.transform = "translateX(" + ((shown - 1) * 100) + "%)";
+    scrim.style.opacity = String(shown);
+  };
+  const settle = open => {
+    const was = s.open; s = null;
+    drawer.classList.remove("dragging"); scrim.classList.remove("dragging");
+    void drawer.offsetWidth;             /* the glide starts from where the finger left it */
+    if (open && !was) openDrawer();
+    if (!open && was) closeDrawer();
+    drawer.style.transform = ""; scrim.style.opacity = "";
+    if (!open && !was) setTimeout(() => {
+      if (!drawer.classList.contains("on") && !drawer.classList.contains("dragging")){ scrim.hidden = true; drawer.hidden = true; }
+    }, 240);
+  };
+  document.addEventListener("touchstart", e => {
+    if (s && s.on){ settle(s.open); return; }      /* a second finger: put it back */
+    s = null;
+    if (e.touches.length !== 1 || !drawerIsModal()) return;
+    const open = drawer.classList.contains("on");
+    if (!open && swipeTaken(e.target)) return;
+    const t = e.touches[0];
+    s = { open, on:false, x:t.clientX, y:t.clientY, at:e.timeStamp, text:!!e.target.closest?.('#lines,input'), trail:[] };
+    /* if the page redraws under the finger, the rest of the touch only reaches the removed piece */
+    const held = e.target, lost = () => { if (!held.isConnected && s && s.on) settle(s.open); };
+    held.addEventListener("touchend", lost, { once:true }); held.addEventListener("touchcancel", lost, { once:true });
+  }, { passive:true });
+  document.addEventListener("touchmove", e => {
+    if (!s) return;
+    const t = e.touches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
+    if (!s.on){
+      const way = swipeIntent(dx, dy);
+      if (way === "wait") return;
+      /* a finger that rested on text first is moving the caret or selecting */
+      const caret = !s.open && ((s.text && e.timeStamp - s.at > 300) || String(getSelection()));
+      if (way !== (s.open ? "left" : "right") || caret || !e.cancelable || !drawerIsModal()){ s = null; return; }
+      s.on = true; s.x = t.clientX;
+      if (!s.open){ paintDrawer(); scrim.hidden = false; drawer.hidden = false; }
+      drawer.classList.add("dragging"); scrim.classList.add("dragging");
+    }
+    if (e.cancelable) e.preventDefault();
+    const moved = (t.clientX - s.x) / width();
+    s.shown = Math.min(1, Math.max(0, (s.open ? 1 : 0) + moved));
+    s.trail.push([e.timeStamp, t.clientX]);
+    while (s.trail.length > 2 && e.timeStamp - s.trail[0][0] > 100) s.trail.shift();
+    place(s.shown);
+  }, { passive:false });
+  document.addEventListener("touchend", e => {
+    if (!s) return;
+    if (!s.on){ s = null; return; }
+    const a = s.trail[0], b = s.trail[s.trail.length - 1];
+    /* a finger that stopped before lifting has no speed left */
+    const speed = b[0] > a[0] && e.timeStamp - b[0] < 80 ? (b[1] - a[1]) / (b[0] - a[0]) : 0;
+    settle(swipeSettlesOpen(s.shown, speed));
+  });
+  document.addEventListener("touchcancel", () => { if (s && s.on) settle(s.open); else s = null; });
+})();
+/* the wheel turns the questions from anywhere on Home, so the empty sides of a wide window are not dead (v121) */
+document.addEventListener("wheel", e => {
+  if (activeRoute !== "write" || promptEditMode || e.ctrlKey || !(e.target instanceof Element) || e.target.closest("#deck,#drawer,#home textarea")) return;
+  const deck = document.getElementById("deck");
+  if (deck && getComputedStyle(deck).display !== "none") deck.scrollTop += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+}, { passive:true });
+
 /* desktop keys. both are no-ops while he is typing - the pad, any input and any
    contenteditable own their own keystrokes. */
 document.addEventListener("keydown", e => {
