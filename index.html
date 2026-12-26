@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="v123">
+<html lang="en" data-build="v124">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -1373,6 +1373,9 @@ body::before{
 .abtn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
 .abtn.quiet{background:transparent;border-style:dashed;color:var(--accent)}
 .abtn[disabled]{opacity:.5}
+.adel{display:flex;flex-direction:column;gap:9px;padding-top:12px;border-top:1px solid var(--rule)}
+.adel[hidden]{display:none}
+.abtn.del{background:#b3261e;color:#fff;border-color:#b3261e}
 .alink{font:inherit;font-size:13px;background:none;border:0;color:var(--muted);
        text-decoration:underline;cursor:pointer;padding:6px 2px;min-height:44px;
        align-self:flex-start}
@@ -3161,7 +3164,12 @@ function renderHome(){
       row.classList.add("on"); openPad(cat, row);
     });
     row.append(box, seed, cnt);
-    if (passes === 3 && pass !== 1) row.setAttribute("aria-hidden", "true");
+    if (passes === 3 && pass !== 1){
+      /* v124: the two copies that make the list loop are hidden from screen
+         readers, so their controls leave the Tab order too. Touch still works. */
+      row.setAttribute("aria-hidden", "true");
+      row.querySelectorAll("button,input").forEach(node => { node.tabIndex = -1; });
+    }
     deck.appendChild(row);
   }
 
@@ -4309,6 +4317,7 @@ function brandLockup(scope){
     if (el.dataset.lockup) return;
     el.dataset.lockup = "1";
     el.setAttribute("aria-label", "Jot");
+    if (el.tagName !== "BUTTON") el.setAttribute("role", "img");
     el.innerHTML = '<span class="block"><span class="bt" aria-hidden="true">JOT</span>' +
       '<span class="bsub" aria-hidden="true">' +
       "MIDNIGHT".split("").map(c => "<b>" + c + "</b>").join("") + "</span></span>";
@@ -6004,6 +6013,36 @@ async function doRecover(email){
   return { ok: "If " + email + " has an account, a reset link is on its way." };
 }
 
+/* DELETE THE ACCOUNT, v124 (12/26). The password is asked for again and buys a
+   fresh token; the server function refuses anything older than ten minutes, so
+   a phone left open on a table cannot do this. The function erases the sign-in
+   and every row behind it (sql/2026-12-26-delete-means-delete.sql).
+   !! jot.v1 is not touched, the same rule as signing out: what is on this
+   device stays until the person deletes it here. */
+async function doDeleteAccount(pw){
+  const email = auth.email;
+  if (!email) return { error: "Sign in again first, then delete." };
+  const res = await sbAuth("token?grant_type=password", { email: email, password: pw });
+  if (res.error) return { error: res.error };
+  let packet;
+  try {
+    packet = await sbFetchJson(SB_URL + "/rest/v1/rpc/delete_my_account", {
+      method: "POST",
+      headers: { "apikey": SB_KEY, "Content-Type": "application/json",
+                 "Authorization": "Bearer " + res.data.access_token },
+      body: "{}"
+    });
+  } catch (e) {
+    return { error: "Could not confirm the delete. Check your connection and try again." };
+  }
+  if (!packet.response.ok)
+    return { error: (packet.data && packet.data.message) || ("HTTP " + packet.response.status) };
+  auth.session = null;
+  localStorage.removeItem(SYNCKEY);     /* a later account starts its sync clean */
+  localStorage.removeItem(SYNCHASH);
+  return { ok: "Account deleted. The jots on this device are still here." };
+}
+
 function doSignOut(){
   auth.session = null;
   /* !! SIGNING OUT MUST NEVER TOUCH jot.v1. His writing is not the session.
@@ -6796,7 +6835,17 @@ function openAccount(){
       ? '<div class="who"></div>' +
         '<div class="note" id="aSyncNote"></div>' +
         '<button class="abtn pri" id="aSync">Sync now</button>' +
-        '<button class="abtn" id="aOut">Sign out</button>'
+        '<button class="abtn" id="aOut">Sign out</button>' +
+        '<button class="alink" id="aDel" aria-expanded="false" aria-controls="aDelBox">Delete account</button>' +
+        '<form class="adel" id="aDelBox" hidden>' +
+          '<div class="note">This erases your account and every synced jot from the server for good. ' +
+          'It cannot be undone. Jots on this device stay until you delete them here. ' +
+          'To keep a copy, export from Data first.</div>' +
+          '<label for="aDelPw">Password</label>' +
+          '<input class="ain" id="aDelPw" type="password" autocomplete="current-password">' +
+          '<button class="abtn del" id="aDelGo" type="submit">Delete my account</button>' +
+          '<button class="abtn" id="aDelNo" type="button">Keep my account</button>' +
+        '</form>'
        : '<div class="note">Use an account to sync jots across your devices.</div>' +
          '<label for="aEmail">Email</label>' +
          '<input class="ain" id="aEmail" type="email" autocomplete="username">' +
@@ -6844,6 +6893,27 @@ function openAccount(){
       const r = await syncFlush(); busy(false); say(r); paint();
     };
     wrap.querySelector("#aOut").onclick = function(){ say(doSignOut()); openAccount(); };
+    const delBtn = wrap.querySelector("#aDel"), delBox = wrap.querySelector("#aDelBox"),
+          delPw = wrap.querySelector("#aDelPw");
+    const showDel = function(open){
+      delBox.hidden = !open; delBtn.hidden = open;
+      delBtn.setAttribute("aria-expanded", String(open));
+      delPw.value = ""; say({ ok: "" });
+      (open ? delPw : delBtn).focus();
+    };
+    delBtn.onclick = function(){ showDel(true); };
+    wrap.querySelector("#aDelNo").onclick = function(){ showDel(false); };
+    delBox.onsubmit = async function(e){
+      e.preventDefault();
+      if (wrap.querySelector("#aDelGo").disabled) return;
+      if (!delPw.value) return say({ error: "Enter your password to delete the account." });
+      busy(true); say({ ok: "Deleting your account..." }, true);
+      const r = await doDeleteAccount(delPw.value); busy(false); delPw.value = "";
+      if (r.error) return say(r);
+      openAccount();
+      const done = document.querySelector("#aMsg");
+      if (done){ done.textContent = r.ok; done.className = "amsg good"; }
+    };
     return;
   }
   wrap.querySelector("#aIn").onclick = async function(){
