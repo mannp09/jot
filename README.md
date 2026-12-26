@@ -1,8 +1,9 @@
 # jot
 
-A capture app. One HTML file, no server, no account, no network.
+A capture app in one HTML file. It works offline with no account. An account is
+optional, and only syncs your jots between devices.
 
-**Live: https://mannp09.github.io/jot/**
+**Live: https://midnightjot.com**
 
 ## What it is
 
@@ -22,15 +23,24 @@ product. Everything else in here exists to keep that path short.
 
 ## Where your writing lives
 
-**In your browser, on your device, and nowhere else.** There is no account, no
-sync and no server to send anything to. The app makes zero network requests
-after it loads.
+**Without an account, only in your browser, on your device.** The app sends your
+writing nowhere.
 
-That is a real trade and it should be stated plainly: **the data is as durable
-as the browser profile holding it.** Clearing site data deletes it. Use
-**Options -> Export** to take a JSON copy, and **Import** to merge one back —
-import is additive and idempotent, so re-importing the same file changes
-nothing.
+**With an account, a copy is also kept on a server** so your other devices can
+fetch it. It is stored with [Supabase](https://supabase.com), and each account can
+read only its own rows. The copy is not end-to-end encrypted, so whoever runs the
+database could technically read it. The jot you are still writing stays on the
+device until you close it.
+
+**Deleting.** A deleted jot waits 30 days in Trash, or until you empty it. Then its
+text is erased from the server too, leaving an empty marker (ID, category and
+dates) so your other devices drop it. **Account -> Delete account** erases the
+account and everything synced. Jots on the device stay until you delete them there.
+
+Without an account, **the data is as durable as the browser profile holding it.**
+Clearing site data deletes it. Use **Data -> Export** to take a JSON copy, and
+**Import** to merge one back. Import only adds, so bringing in the same file twice
+changes nothing.
 
 ## Install it
 
