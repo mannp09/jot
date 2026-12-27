@@ -12,7 +12,7 @@
 /* ⚠ v2: the manifest was missing from v1's shell list because the manifest
    itself was missing. An installed app that cannot fetch its own manifest
    offline is the same half-feature one layer down. */
-const CACHE = "jot-shell-v124";
+const CACHE = "jot-shell-v125";
 const SHELL = ["./", "./index.html", "./manifest.json?v=122",
                "./jot-line-192.png", "./jot-line-512.png", "./jot-line-maskable-512.png", "./jot-line-touch.png"];
 
@@ -41,6 +41,8 @@ self.addEventListener("fetch", e => {
   /* ⚠ sync and auth are ALWAYS live, never cached. A cached pull response is
      a stale corpus that survives a reload; a cached auth response is worse. */
   if (new URL(r.url).hostname.endsWith(".supabase.co")) return;
+  /* the policy and the terms are always read fresh, so nobody sees an old one */
+  if (/\/(privacy|terms)\.html$/.test(new URL(r.url).pathname)) return;
 
   e.respondWith(
     caches.match(r, { ignoreSearch: r.mode === "navigate" }).then(hit => {   /* v110: ?prompt=body&from=body opens offline too */

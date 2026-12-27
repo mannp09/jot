@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="v124">
+<html lang="en" data-build="v125">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -533,6 +533,8 @@ html.ioskb-nobidi #lines{unicode-bidi:normal!important}
   min-height:44px;padding:2px 0;display:inline-flex;align-items:center;gap:5px}
 .darr{color:var(--accent);font-size:12px}
 .dabody{margin-top:6px}
+.dlegal{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:4px}
+.dabout .dlegal a{color:inherit;font-weight:400;text-decoration:underline;text-underline-offset:.18em;padding:12px 0}
 .dabrand{font-weight:800;letter-spacing:.12em;color:var(--ink)}
 #libbody{flex:1;overflow-y:auto;padding-top:6px;-webkit-overflow-scrolling:touch}
 .menu{display:flex;flex-direction:column;gap:8px;padding:12px 0 16px;
@@ -1379,6 +1381,9 @@ body::before{
 .alink{font:inherit;font-size:13px;background:none;border:0;color:var(--muted);
        text-decoration:underline;cursor:pointer;padding:6px 2px;min-height:44px;
        align-self:flex-start}
+.alegal a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.alegal.pair a{display:inline-block;padding:12px 14px 12px 0}
+.alegal a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .amsg{font-size:13px;min-height:18px;line-height:1.45}
 .amsg.bad{color:#b3261e}
 .amsg.good{color:var(--ink)}
@@ -2248,7 +2253,7 @@ header,#libtop{min-height:52px}
     <!-- Collapsible (his ask, 8/20): a plain About row, arrow flips.
          12/6, his ask: the author credit and both its links are removed, so
          the app carries no name at all. -->
-    <div class="dabout"><button class="dabt" id="dAboutBtn" type="button" aria-expanded="false" aria-controls="dAboutBody">About <span class="darr">&#9662;</span></button><div class="dabody" id="dAboutBody" hidden><b class="dabrand">JOT</b><br>The meaning of life is to give life meaning. Jot to your life's tune. Love and Kindness.</div></div>
+    <div class="dabout"><button class="dabt" id="dAboutBtn" type="button" aria-expanded="false" aria-controls="dAboutBody">About <span class="darr">&#9662;</span></button><div class="dabody" id="dAboutBody" hidden><b class="dabrand">JOT</b><br>The meaning of life is to give life meaning. Jot to your life's tune. Love and Kindness.<div class="dlegal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div></div></div>
   </div>
 </nav>
 
@@ -6845,7 +6850,8 @@ function openAccount(){
           '<input class="ain" id="aDelPw" type="password" autocomplete="current-password">' +
           '<button class="abtn del" id="aDelGo" type="submit">Delete my account</button>' +
           '<button class="abtn" id="aDelNo" type="button">Keep my account</button>' +
-        '</form>'
+        '</form>' +
+        '<div class="note alegal pair"><a href="privacy.html">Privacy Policy</a> <a href="terms.html">Terms of Use</a></div>'
        : '<div class="note">Use an account to sync jots across your devices.</div>' +
          '<label for="aEmail">Email</label>' +
          '<input class="ain" id="aEmail" type="email" autocomplete="username">' +
@@ -6853,6 +6859,7 @@ function openAccount(){
          '<input class="ain" id="aPw" type="password" autocomplete="current-password">' +
         '<button class="abtn pri" id="aIn">Sign in</button>' +
         '<button class="abtn" id="aUp">Create account</button>' +
+        '<div class="note alegal">By creating an account you agree to the <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Policy</a>.</div>' +
         /* the third door. .abtn, not .alink, so busy() disables it during an
            in-flight sign-in - and it wears Create account's exact tier, his
            call 8/28 after seeing the quieter version on screen. */
